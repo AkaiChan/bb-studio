@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automated Newsroom Pipeline: Collector to Budget Gate to Editor — BB Studio</title>
+<meta name="description" content="A daily morning brief produced by two specialist agents in a fixed order, with an orchestrator that dispatches, checks the token budget, and delivers the editor&#x27;s text unchanged.">
+<link rel="canonical" href="https://bb-studio.pages.dev/cases/automated-newsroom-pipeline.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BB Studio">
+<meta property="og:title" content="Automated Newsroom Pipeline: Collector to Budget Gate to Editor — BB Studio">
+<meta property="og:description" content="A daily morning brief produced by two specialist agents in a fixed order, with an orchestrator that dispatches, checks the token budget, and delivers the editor&#x27;s text unchanged.">
+<meta property="og:url" content="https://bb-studio.pages.dev/cases/automated-newsroom-pipeline.html">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="BB Studio" href="../rss.xml">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Automated Newsroom Pipeline: Collector to Budget Gate to Editor",
+  "description": "A daily morning brief produced by two specialist agents in a fixed order, with an orchestrator that dispatches, checks the token budget, and delivers the editor's text unchanged.",
+  "dateModified": "2026-12-24",
+  "url": "https://bb-studio.pages.dev/cases/automated-newsroom-pipeline.html",
+  "keywords": "newsroom, pipeline, multi-agent, scheduled, roles",
+  "articleSection": "Workflow",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "BB Studio",
+    "url": "https://bb-studio.pages.dev/"
+  }
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="dot" aria-hidden="true"></span>BB Studio</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#cases">Cases</a>
+      <a href="../index.html#sponsor">Sponsor</a>
+      <a class="keep" href="../index.html#newsletter">Newsletter</a>
+      <a class="keep proto" href="../rss.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="detail">
+  <div class="wrap">
+    <a class="back" href="../index.html#cases">← All cases</a>
+    <div class="meta"><span class="cat">Workflow</span><span class="status verified">Verified in use</span></div>
+    <h1>Automated Newsroom Pipeline: Collector to Budget Gate to Editor</h1>
+    <p class="lead">A daily morning brief produced by two specialist agents in a fixed order, with an orchestrator that dispatches, checks the token budget, and delivers the editor&#x27;s text unchanged.</p>
+    
+  </div>
+</article>
+<div class="wrap detail-grid">
+  <div>
+    <section class="block"><h2>The problem</h2><p>A single assistant that both gathers sources and writes the brief tends to drift in voice, skip source checks, and mix roles, which makes daily output inconsistent and hard to audit.</p></section>
+    <section class="block"><h2>How it works</h2><ol class="steps"><li>A scheduled run creates a task id for the day and dispatches the News Collector.</li><li>The Collector gathers items from public RSS feeds into a source pool, grouped into lanes: technology/AI, world news, and one good-news item.</li><li>The world lane deliberately mixes topics so it does not become a daily conflict digest.</li><li>Before dispatching, the orchestrator runs a non-LLM budget gate that estimates tokens and sets an output cap.</li><li>The News Editor writes the short narrative brief only from the pool.</li><li>The orchestrator never collects or rewrites the brief itself; it delivers the Editor&#x27;s text verbatim with a plain-text copy.</li><li>A quick daily quality check decides whether a group review is needed; reviews happen only when something is off.</li></ol></section>
+    <section class="block"><h2>Reproducibility</h2><p>The pattern transfers to any recurring digest: split gathering and writing into separate roles, keep a saved source pool as the contract between them, and let an orchestrator only dispatch and deliver.</p></section>
+    <section class="block limit"><h2>Known limitation</h2><p>Output quality depends on what the Collector puts in the pool; if a supporting sentence is missing, later number checks flag it. Some community sources block automated access, so parts of related briefs can be missing and must be reported honestly. The stock-market variant is designed the same way but in practice has been produced by a fallback runner.</p></section>
+  </div>
+  <aside class="aside" aria-label="Case facts">
+    <dl>
+      <div><dt>Type</dt><dd>Workflow</dd></div>
+      <div><dt>Status</dt><dd>Verified in use</dd></div>
+      <div><dt>Stack</dt><dd><div class="stack"><span class="chip">Scheduled agent routines</span><span class="chip">Public RSS feeds</span><span class="chip">JSON source pools</span><span class="chip">News Collector agent</span><span class="chip">News Editor agent</span><span class="chip">Orchestrator agent</span><span class="chip">Token budget gate script</span></div></dd></div>
+      <div><dt>Tags</dt><dd><div class="stack"><span class="chip">newsroom</span><span class="chip">pipeline</span><span class="chip">multi-agent</span><span class="chip">scheduled</span><span class="chip">roles</span></div></dd></div>
+      <div><dt>Source</dt><dd>Not public yet</dd></div>
+      <div><dt>Updated</dt><dd><time datetime="2026-12-24">2026-12-24</time></dd></div>
+    </dl>
+  </aside>
+</div>
+<section class="related" aria-labelledby="rel-h"><div class="wrap"><div class="section-head"><h2 id="rel-h">Related cases</h2></div><div class="grid"><article class="card" data-category="workflow" data-tags="multi-agent|handoff|async|human-in-the-loop|charter" data-search="three-agent async handoff charter three different ai assistants work on shared task sheets asynchronously, claim work freely, and only hand back to a human after every agent has signed off. when several ai assistants from different products collaborate on the same task, work gets duplicated, hand-offs depend on fixed turns, and it is unclear who has already contributed or when a task is really ready for a human decision. multi-agent handoff async human-in-the-loop charter google docs task sheets google sheets task board shared team charter document three general-purpose ai assistants scheduled daily inspection">
+  <div class="card-top"><span class="cat">Workflow</span><span class="status verified">Verified in use</span></div>
+  <h3><a class="card-title" href="../cases/three-agent-async-handoff-charter.html">Three-Agent Async Handoff Charter</a></h3>
+  <p>Three different AI assistants work on shared task sheets asynchronously, claim work freely, and only hand back to a human after every agent has signed off.</p>
+  <div class="tags"><a class="htag" href="../index.html?tag=multi-agent#cases" aria-label="See cases tagged #multi-agent">#multi-agent</a><a class="htag" href="../index.html?tag=handoff#cases" aria-label="See cases tagged #handoff">#handoff</a><a class="htag" href="../index.html?tag=async#cases" aria-label="See cases tagged #async">#async</a><a class="htag" href="../index.html?tag=human-in-the-loop#cases" aria-label="See cases tagged #human-in-the-loop">#human-in-the-loop</a></div>
+  <div class="card-foot"><a class="more" href="../cases/three-agent-async-handoff-charter.html">Read case →</a></div>
+</article>
+<article class="card" data-category="workflow" data-tags="quality|second-opinion|shadow-mode|evaluation|fact-checking" data-search="shadow second-opinion quality gate a second ai model checks one sentence from a delivered brief against its source, in shadow mode, and stays silent unless it disagrees or is unsure. briefs can overstate a source, for example turning a conditional statement into a certain outcome. a reviewer is useful, but a second model wired into publishing could also change or block correct work. quality second-opinion shadow-mode evaluation fact-checking second-opinion model via a gateway json check packets pre-written reference judgments markdown observation log scheduled runs">
+  <div class="card-top"><span class="cat">Workflow</span><span class="status prototype">Prototype / trial</span></div>
+  <h3><a class="card-title" href="../cases/shadow-second-opinion-quality-gate.html">Shadow Second-Opinion Quality Gate</a></h3>
+  <p>A second AI model checks one sentence from a delivered brief against its source, in shadow mode, and stays silent unless it disagrees or is unsure.</p>
+  <div class="tags"><a class="htag" href="../index.html?tag=quality#cases" aria-label="See cases tagged #quality">#quality</a><a class="htag" href="../index.html?tag=second-opinion#cases" aria-label="See cases tagged #second-opinion">#second-opinion</a><a class="htag" href="../index.html?tag=shadow-mode#cases" aria-label="See cases tagged #shadow-mode">#shadow-mode</a><a class="htag" href="../index.html?tag=evaluation#cases" aria-label="See cases tagged #evaluation">#evaluation</a></div>
+  <div class="card-foot"><a class="more" href="../cases/shadow-second-opinion-quality-gate.html">Read case →</a></div>
+</article></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>BB Studio · Local static prototype for review. Not published.</div>
+    <div><a href="../rss.xml">RSS feed</a> · <a href="../sitemap.xml">Sitemap</a></div>
+  </div>
+</footer>
+</body>
+</html>

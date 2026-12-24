@@ -1,0 +1,24 @@
+{
+  "id": "case-008",
+  "slug": "reference-lines-chart-workflow",
+  "title": "Reference-Lines Financial Chart Workflow (non-advisory)",
+  "category": "tool",
+  "one_liner": "A Python and cache workflow that computes reference trend lines and a weekly channel for a stock or ETF from daily price data, for reference only and not investment advice.",
+  "problem": "Recalculating chart reference lines by hand or by asking a language model to process full price histories is slow, inconsistent, and hard to check against other sources.",
+  "how_it_works": [
+    "Code downloads, caches and computes; the assistant reads only a compact JSON summary instead of recalculating full price data.",
+    "It fits a least-squares trend over a 42-calendar-month window and draws reference lines at one and two standard deviations around it.",
+    "It computes a 20-week channel from completed weeks strictly before the evaluation week.",
+    "It flags a re-entry event only when price returns inside the channel from outside and meets a configurable z-score condition.",
+    "It checks that the target day has closed and validates price data, failing closed on suspicious flat zero-volume rows.",
+    "Distinct exit codes separate not-closed, fetch failure, missing target day, data-quality problems and missing offline cache.",
+    "Target-day prices are spot-checked against an independent exchange source."
+  ],
+  "tools_stack": ["Python", "yfinance", "pandas", "Local JSON cache", "Unit tests"],
+  "reproducibility": "The script, README and unit tests define the formulas and parameters, so a run can be repeated offline from cache for the same day.",
+  "limitation": "Not investment advice. The formulas are a reference implementation of a user-provided method, not a verified copy of any official app. yfinance is an unofficial interface and data may be missing, revised or delayed. Avoiding future rows is not a full point-in-time backtest, and holidays or half-days are not detected automatically.",
+  "verification_status": "verified",
+  "source_url": null,
+  "tags": ["finance", "charts", "python", "data-quality", "non-advisory"],
+  "updated_at": "2026-12-24"
+}

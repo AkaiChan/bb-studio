@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deterministic Token Budget Gate CLI — BB Studio</title>
+<meta name="description" content="A small non-LLM Python command that estimates the token cost of a task before it is dispatched to another agent and records real usage afterward.">
+<link rel="canonical" href="https://bb-studio.pages.dev/cases/deterministic-token-budget-gate.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BB Studio">
+<meta property="og:title" content="Deterministic Token Budget Gate CLI — BB Studio">
+<meta property="og:description" content="A small non-LLM Python command that estimates the token cost of a task before it is dispatched to another agent and records real usage afterward.">
+<meta property="og:url" content="https://bb-studio.pages.dev/cases/deterministic-token-budget-gate.html">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="BB Studio" href="../rss.xml">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Deterministic Token Budget Gate CLI",
+  "description": "A small non-LLM Python command that estimates the token cost of a task before it is dispatched to another agent and records real usage afterward.",
+  "dateModified": "2026-12-24",
+  "url": "https://bb-studio.pages.dev/cases/deterministic-token-budget-gate.html",
+  "keywords": "tokens, budget, cli, python, cost-control",
+  "articleSection": "Tool",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "BB Studio",
+    "url": "https://bb-studio.pages.dev/"
+  }
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="dot" aria-hidden="true"></span>BB Studio</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#cases">Cases</a>
+      <a href="../index.html#sponsor">Sponsor</a>
+      <a class="keep" href="../index.html#newsletter">Newsletter</a>
+      <a class="keep proto" href="../rss.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="detail">
+  <div class="wrap">
+    <a class="back" href="../index.html#cases">← All cases</a>
+    <div class="meta"><span class="cat">Tool</span><span class="status verified">Verified in use</span></div>
+    <h1>Deterministic Token Budget Gate CLI</h1>
+    <p class="lead">A small non-LLM Python command that estimates the token cost of a task before it is dispatched to another agent and records real usage afterward.</p>
+    
+  </div>
+</article>
+<div class="wrap detail-grid">
+  <div>
+    <section class="block"><h2>The problem</h2><p>Dispatching work to downstream agents without any cost check makes token use unpredictable, and asking a language model to estimate cost adds cost of its own.</p></section>
+    <section class="block"><h2>How it works</h2><ol class="steps"><li>The gate command reads the exact task input that would be sent downstream.</li><li>It counts input tokens with a tokenizer and estimates output tokens from the historical average for that task type.</li><li>If the estimate is below the per-task threshold, it returns APPROVED with a max output cap set above the estimate by a safety factor.</li><li>If the estimate is at or above the threshold, it returns OPTIMIZATION_NEEDED so the prompt is compressed once, never in a loop.</li><li>It adds the estimate to a session ledger and raises an alert when the session total crosses its threshold; the alert only notifies and never blocks.</li><li>After the task, a post command writes back real output tokens and updates the rolling average for that task type.</li></ol></section>
+    <section class="block"><h2>Reproducibility</h2><p>The logic is plain Python: count tokens, compare with thresholds, return a JSON decision, and log estimates and actuals. Thresholds live in a config file.</p></section>
+    <section class="block limit"><h2>Known limitation</h2><p>It returns a decision only; it cannot forcibly stop an agent that is already running. Output size is estimated from history, so it can be off for unusual tasks. Its estimates are separate from the provider&#x27;s plan-usage meter and do not show actual plan usage. If the tokenizer is unavailable it falls back to a character-based approximation.</p></section>
+  </div>
+  <aside class="aside" aria-label="Case facts">
+    <dl>
+      <div><dt>Type</dt><dd>Tool</dd></div>
+      <div><dt>Status</dt><dd>Verified in use</dd></div>
+      <div><dt>Stack</dt><dd><div class="stack"><span class="chip">Python standard library</span><span class="chip">tiktoken tokenizer</span><span class="chip">JSON config, ledger and history files</span><span class="chip">Command-line interface</span></div></dd></div>
+      <div><dt>Tags</dt><dd><div class="stack"><span class="chip">tokens</span><span class="chip">budget</span><span class="chip">cli</span><span class="chip">python</span><span class="chip">cost-control</span></div></dd></div>
+      <div><dt>Source</dt><dd>Not public yet</dd></div>
+      <div><dt>Updated</dt><dd><time datetime="2026-12-24">2026-12-24</time></dd></div>
+    </dl>
+  </aside>
+</div>
+<section class="related" aria-labelledby="rel-h"><div class="wrap"><div class="section-head"><h2 id="rel-h">Related cases</h2></div><div class="grid"><article class="card" data-category="tool" data-tags="verification|numbers|quality|python|shadow-mode" data-search="brief number-verification script a deterministic pre-filter that extracts every number from a news brief and lists only those it cannot trace to that story&#x27;s saved source text. manual checks missed numbers that were mistranslated or not backed by a saved source sentence, while naive literal matching flagged every legitimate unit conversion and buried the real mistakes. verification numbers quality python shadow-mode python standard library json source pools markdown briefs editor conversion tables">
+  <div class="card-top"><span class="cat">Tool</span><span class="status prototype">Prototype / trial</span></div>
+  <h3><a class="card-title" href="../cases/brief-number-verification-script.html">Brief Number-Verification Script</a></h3>
+  <p>A deterministic pre-filter that extracts every number from a news brief and lists only those it cannot trace to that story&#x27;s saved source text.</p>
+  <div class="tags"><a class="htag" href="../index.html?tag=verification#cases" aria-label="See cases tagged #verification">#verification</a><a class="htag" href="../index.html?tag=numbers#cases" aria-label="See cases tagged #numbers">#numbers</a><a class="htag" href="../index.html?tag=quality#cases" aria-label="See cases tagged #quality">#quality</a><a class="htag" href="../index.html?tag=python#cases" aria-label="See cases tagged #python">#python</a></div>
+  <div class="card-foot"><a class="more" href="../cases/brief-number-verification-script.html">Read case →</a></div>
+</article>
+<article class="card" data-category="tool" data-tags="second-brain|obsidian|notes|open-source|journaling" data-search="bb loop / second brain starter vault an open-source obsidian starter vault that combines para for action and zettelkasten for lasting notes, set up so a coding agent can help maintain it. people who want a personal second brain often face a blank vault and unclear folder rules, and all-in-one note apps can lock notes away from the user. second-brain obsidian notes open-source journaling obsidian markdown para zettelkasten cursor github template">
+  <div class="card-top"><span class="cat">Tool</span><span class="status verified">Verified in use</span></div>
+  <h3><a class="card-title" href="../cases/bb-loop-second-brain-starter.html">BB Loop / Second Brain Starter Vault</a></h3>
+  <p>An open-source Obsidian starter vault that combines PARA for action and Zettelkasten for lasting notes, set up so a coding agent can help maintain it.</p>
+  <div class="tags"><a class="htag" href="../index.html?tag=second-brain#cases" aria-label="See cases tagged #second-brain">#second-brain</a><a class="htag" href="../index.html?tag=obsidian#cases" aria-label="See cases tagged #obsidian">#obsidian</a><a class="htag" href="../index.html?tag=notes#cases" aria-label="See cases tagged #notes">#notes</a><a class="htag" href="../index.html?tag=open-source#cases" aria-label="See cases tagged #open-source">#open-source</a></div>
+  <div class="card-foot"><a class="more" href="../cases/bb-loop-second-brain-starter.html">Read case →</a></div>
+</article></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>BB Studio · Local static prototype for review. Not published.</div>
+    <div><a href="../rss.xml">RSS feed</a> · <a href="../sitemap.xml">Sitemap</a></div>
+  </div>
+</footer>
+</body>
+</html>

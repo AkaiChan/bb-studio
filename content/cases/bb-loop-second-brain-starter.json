@@ -1,0 +1,24 @@
+{
+  "id": "case-007",
+  "slug": "bb-loop-second-brain-starter",
+  "title": "BB Loop / Second Brain Starter Vault",
+  "category": "tool",
+  "one_liner": "An open-source Obsidian starter vault that combines PARA for action and Zettelkasten for lasting notes, set up so a coding agent can help maintain it.",
+  "problem": "People who want a personal second brain often face a blank vault and unclear folder rules, and all-in-one note apps can lock notes away from the user.",
+  "how_it_works": [
+    "Use the repository as a GitHub template, or clone it, and open the root folder as an Obsidian vault.",
+    "Capture quickly into 0-Inbox and empty it weekly.",
+    "Organize action with Projects, Areas, Resources and Archives.",
+    "Keep lasting ideas in 5-Zettelkasten, one idea per note in your own words, linked with wikilinks.",
+    "Use daily notes and the bundled templates for daily, inbox, zettel, project and weekly-inbox notes.",
+    "Open the folder in Cursor, where AGENTS.md and rules guide the agent when helping with notes.",
+    "The BB Loop framing follows capture, notice, grow, bloom and review, without scores or KPIs."
+  ],
+  "tools_stack": ["Obsidian", "Markdown", "PARA", "Zettelkasten", "Cursor", "GitHub template"],
+  "reproducibility": "Public and MIT-licensed: create your own copy from the template and keep that copy private if it will hold sensitive notes.",
+  "limitation": "It is a vault template, not an app, so habits and upkeep are still up to the user. Private notes should never be pushed to a public fork. The BB Loop review offer is still being tested by its creator and a small circle of friends.",
+  "verification_status": "verified",
+  "source_url": "https://github.com/AkaiChan/second-brain-starter",
+  "tags": ["second-brain", "obsidian", "notes", "open-source", "journaling"],
+  "updated_at": "2026-12-24"
+}

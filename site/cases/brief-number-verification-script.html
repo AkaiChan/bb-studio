@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brief Number-Verification Script — BB Studio</title>
+<meta name="description" content="A deterministic pre-filter that extracts every number from a news brief and lists only those it cannot trace to that story&#x27;s saved source text.">
+<link rel="canonical" href="https://bb-studio.pages.dev/cases/brief-number-verification-script.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BB Studio">
+<meta property="og:title" content="Brief Number-Verification Script — BB Studio">
+<meta property="og:description" content="A deterministic pre-filter that extracts every number from a news brief and lists only those it cannot trace to that story&#x27;s saved source text.">
+<meta property="og:url" content="https://bb-studio.pages.dev/cases/brief-number-verification-script.html">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="BB Studio" href="../rss.xml">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Brief Number-Verification Script",
+  "description": "A deterministic pre-filter that extracts every number from a news brief and lists only those it cannot trace to that story's saved source text.",
+  "dateModified": "2026-12-24",
+  "url": "https://bb-studio.pages.dev/cases/brief-number-verification-script.html",
+  "keywords": "verification, numbers, quality, python, shadow-mode",
+  "articleSection": "Tool",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "BB Studio",
+    "url": "https://bb-studio.pages.dev/"
+  }
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="dot" aria-hidden="true"></span>BB Studio</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#cases">Cases</a>
+      <a href="../index.html#sponsor">Sponsor</a>
+      <a class="keep" href="../index.html#newsletter">Newsletter</a>
+      <a class="keep proto" href="../rss.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="detail">
+  <div class="wrap">
+    <a class="back" href="../index.html#cases">← All cases</a>
+    <div class="meta"><span class="cat">Tool</span><span class="status prototype">Prototype / trial</span></div>
+    <h1>Brief Number-Verification Script</h1>
+    <p class="lead">A deterministic pre-filter that extracts every number from a news brief and lists only those it cannot trace to that story&#x27;s saved source text.</p>
+    
+  </div>
+</article>
+<div class="wrap detail-grid">
+  <div>
+    <section class="block"><h2>The problem</h2><p>Manual checks missed numbers that were mistranslated or not backed by a saved source sentence, while naive literal matching flagged every legitimate unit conversion and buried the real mistakes.</p></section>
+    <section class="block"><h2>How it works</h2><ol class="steps"><li>Reads the day&#x27;s brief, source pool, saved evidence files and the editor&#x27;s conversion table.</li><li>Splits the brief into paragraphs and finds the source article linked in each paragraph.</li><li>Extracts numeric tokens, including thousands separators, percentages, currency amounts and version numbers.</li><li>Checks each number only against that article&#x27;s text in the pool and evidence, using digit boundaries so 50 does not match 150.</li><li>Drops unmatched numbers that the editor&#x27;s conversion table explains.</li><li>Classifies what remains, for example numbers from a source type the checker did not compare, and keeps still-unmatched numbers visible.</li><li>Prints a short list for human review instead of silently dropping anything.</li></ol></section>
+    <section class="block"><h2>Reproducibility</h2><p>The approach works for any draft-plus-sources setup: extract numbers, match them per cited source with boundaries, subtract documented conversions, and show the rest to a person.</p></section>
+    <section class="block limit"><h2>Known limitation</h2><p>It is a shadow trial and does not change formal publishing. It is a literal pre-filter, not a semantic check of units, definitions or timing, and a literal match does not prove the number is used correctly. Paragraphs that cite sources outside the compared set still need a human look.</p></section>
+  </div>
+  <aside class="aside" aria-label="Case facts">
+    <dl>
+      <div><dt>Type</dt><dd>Tool</dd></div>
+      <div><dt>Status</dt><dd>Prototype / trial</dd></div>
+      <div><dt>Stack</dt><dd><div class="stack"><span class="chip">Python standard library</span><span class="chip">JSON source pools</span><span class="chip">Markdown briefs</span><span class="chip">Editor conversion tables</span></div></dd></div>
+      <div><dt>Tags</dt><dd><div class="stack"><span class="chip">verification</span><span class="chip">numbers</span><span class="chip">quality</span><span class="chip">python</span><span class="chip">shadow-mode</span></div></dd></div>
+      <div><dt>Source</dt><dd>Not public yet</dd></div>
+      <div><dt>Updated</dt><dd><time datetime="2026-12-24">2026-12-24</time></dd></div>
+    </dl>
+  </aside>
+</div>
+<section class="related" aria-labelledby="rel-h"><div class="wrap"><div class="section-head"><h2 id="rel-h">Related cases</h2></div><div class="grid"><article class="card" data-category="workflow" data-tags="quality|second-opinion|shadow-mode|evaluation|fact-checking" data-search="shadow second-opinion quality gate a second ai model checks one sentence from a delivered brief against its source, in shadow mode, and stays silent unless it disagrees or is unsure. briefs can overstate a source, for example turning a conditional statement into a certain outcome. a reviewer is useful, but a second model wired into publishing could also change or block correct work. quality second-opinion shadow-mode evaluation fact-checking second-opinion model via a gateway json check packets pre-written reference judgments markdown observation log scheduled runs">
+  <div class="card-top"><span class="cat">Workflow</span><span class="status prototype">Prototype / trial</span></div>
+  <h3><a class="card-title" href="../cases/shadow-second-opinion-quality-gate.html">Shadow Second-Opinion Quality Gate</a></h3>
+  <p>A second AI model checks one sentence from a delivered brief against its source, in shadow mode, and stays silent unless it disagrees or is unsure.</p>
+  <div class="tags"><a class="htag" href="../index.html?tag=quality#cases" aria-label="See cases tagged #quality">#quality</a><a class="htag" href="../index.html?tag=second-opinion#cases" aria-label="See cases tagged #second-opinion">#second-opinion</a><a class="htag" href="../index.html?tag=shadow-mode#cases" aria-label="See cases tagged #shadow-mode">#shadow-mode</a><a class="htag" href="../index.html?tag=evaluation#cases" aria-label="See cases tagged #evaluation">#evaluation</a></div>
+  <div class="card-foot"><a class="more" href="../cases/shadow-second-opinion-quality-gate.html">Read case →</a></div>
+</article>
+<article class="card" data-category="tool" data-tags="tokens|budget|cli|python|cost-control" data-search="deterministic token budget gate cli a small non-llm python command that estimates the token cost of a task before it is dispatched to another agent and records real usage afterward. dispatching work to downstream agents without any cost check makes token use unpredictable, and asking a language model to estimate cost adds cost of its own. tokens budget cli python cost-control python standard library tiktoken tokenizer json config, ledger and history files command-line interface">
+  <div class="card-top"><span class="cat">Tool</span><span class="status verified">Verified in use</span></div>
+  <h3><a class="card-title" href="../cases/deterministic-token-budget-gate.html">Deterministic Token Budget Gate CLI</a></h3>
+  <p>A small non-LLM Python command that estimates the token cost of a task before it is dispatched to another agent and records real usage afterward.</p>
+  <div class="tags"><a class="htag" href="../index.html?tag=tokens#cases" aria-label="See cases tagged #tokens">#tokens</a><a class="htag" href="../index.html?tag=budget#cases" aria-label="See cases tagged #budget">#budget</a><a class="htag" href="../index.html?tag=cli#cases" aria-label="See cases tagged #cli">#cli</a><a class="htag" href="../index.html?tag=python#cases" aria-label="See cases tagged #python">#python</a></div>
+  <div class="card-foot"><a class="more" href="../cases/deterministic-token-budget-gate.html">Read case →</a></div>
+</article></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>BB Studio · Local static prototype for review. Not published.</div>
+    <div><a href="../rss.xml">RSS feed</a> · <a href="../sitemap.xml">Sitemap</a></div>
+  </div>
+</footer>
+</body>
+</html>
