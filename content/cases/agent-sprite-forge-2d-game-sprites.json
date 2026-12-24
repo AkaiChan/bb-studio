@@ -1,0 +1,31 @@
+{
+  "id": "case-010",
+  "slug": "agent-sprite-forge-2d-game-sprites",
+  "title": "Agent Sprite Forge: From One Approved Still to Game-Ready 2D Sprite Sets",
+  "category": "tool",
+  "one_liner": "Agent skills that turn one approved master still into keyed, registered, looped and packaged sprite actions with deterministic Python tools, exported for Godot, Aseprite or the web.",
+  "problem": "Making every action of a 2D game character with generative image and video models tends to produce drifting identity, leftover backgrounds, sliding feet, uneven loops and broken frames, and cleaning those up by hand is slow. Agent Sprite Forge splits the job: generative models draw and animate, and deterministic scripts check, cut and package the result.",
+  "how_it_works": [
+    "Install the skills for Claude Code (plugin), Codex, Grok or Antigravity CLI, plus Python 3.10+ and, for video, ffmpeg 5.1+.",
+    "The agent generates a master still, shows you the takes, fixes a near-miss by edit, and you approve one; it is keyed, padded to the class framing and recorded in master.json.",
+    "video2dsprite makes one image-to-video clip per action from the approved master, and sprite_set.py gates each take (area, feet, identity, edges, timing and more), allowing up to 3 takes.",
+    "Deterministic Python tools soft-matte and register the frames, pick walk, run and idle loops by measurement, retime one-shots to game length, and finish them in HD or pixel style with a colour lock to the master.",
+    "The run speed is measured from the contact foot, so the feet do not slide.",
+    "For ordinary pixel characters, pixel_motion.py marks frames the video model broke and only those are repainted; so far this has been tried on attacks, not on walks and idles.",
+    "engine_export.py packages animation.json, a PNG atlas and web video, and export_engine.py writes Godot 4 and Aseprite files; the editor imports of these exports are not verified yet.",
+    "New in v1.0: the agent can also build an HD-2D boss battle, a side-scrolling level with depth, or a living map to walk through, each as a single HTML file you open and play in a browser."
+  ],
+  "tools_stack": [
+    "Agent Sprite Forge skills (generate2dsprite, video2dsprite, generate2dmap, generate2dmedia, codeart2d)",
+    "Claude Code, Codex, Grok or Antigravity CLI",
+    "Python 3.10+ (numpy, Pillow, scipy)",
+    "ffmpeg 5.1+",
+    "An image and video route: a provider API key, or a signed-in Codex or Grok CLI (Antigravity CLI for images only)"
+  ],
+  "reproducibility": "Public repository under the MIT license, which covers its code and documentation but not the assets you generate. Install the skills for a supported agent, add Python 3.10+ and ffmpeg 5.1+, and provide an image route and a video route; then approve one master still and ask video2dsprite for the actions and the target export.",
+  "limitation": "Every generated image or clip needs an outside route: a provider API key (OpenAI, Gemini, xAI, BytePlus or fal.ai) or the subscription quota of a signed-in Codex, Antigravity or Grok CLI, and there is no spending cap unless you set one. Image-to-video models drift on fast limbs and jumps, so expect retakes on run and jump, and numeric QA never approves anatomy or motion by itself. Godot, Aseprite, Phaser and PixiJS exports are verified at parse level only, not by opening them in the editors. The v1.0 playable games are web pages, not Godot or Unity projects, and were tried on one Windows PC in Chrome and Edge.",
+  "verification_status": "prototype",
+  "source_url": "https://github.com/0x0funky/agent-sprite-forge",
+  "tags": ["game-dev", "sprites", "pixel-art", "ai-agents"],
+  "updated_at": "2026-12-25"
+}
