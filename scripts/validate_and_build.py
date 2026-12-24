@@ -8,7 +8,7 @@ Usage:
   python3 scripts/validate_and_build.py --check-only     # validate only
   python3 scripts/validate_and_build.py --check-file F   # validate a single JSON file (no build)
   python3 scripts/validate_and_build.py --content-dir D --out-dir O
-  python3 scripts/validate_and_build.py --base-url https://bb-studio.pages.dev
+  python3 scripts/validate_and_build.py --base-url https://bb-studio-90j.pages.dev
 """
 from __future__ import annotations
 
@@ -27,7 +27,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE_NAME = "BB Studio"
 SITE_TAGLINE = "AI Workflows & Small Tools"
 SITE_DESCRIPTION = "Practical AI workflows, small tools, and verified field notes."
-DEFAULT_BASE_URL = "https://bb-studio.pages.dev"
+DEFAULT_BASE_URL = "https://bb-studio-90j.pages.dev"
+GOOGLE_SITE_VERIFICATION = "qopIKyym69jX9Mj5Na9WCPAhgXFzcg0PZIjAp08C2c8"
 
 REQUIRED = [
     "id", "slug", "title", "category", "one_liner", "problem", "how_it_works",
@@ -350,6 +351,7 @@ def page(title: str, desc: str, canonical: str, body: str, jsonld: dict, depth: 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="{e(GOOGLE_SITE_VERIFICATION)}" />
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{e(canonical)}">
