@@ -327,10 +327,21 @@ JS = """
   if(urlTag && tags.some(function(x){return x.dataset.tag===urlTag;})) setTag(urlTag); else apply();
   var f=document.getElementById('nl-form');
   if(f){f.addEventListener('submit',function(ev){ev.preventDefault();
-    var inp=document.getElementById('nl-email'), msg=document.getElementById('nl-msg');
-    if(!inp.value||!inp.checkValidity()){msg.textContent='Please enter a valid email address.';inp.focus();return;}
-    msg.textContent='Preview only: nothing was sent or stored. Signups open once the site is published.';
-    inp.value='';});}
+    var inp=document.getElementById('nl-email'), msg=document.getElementById('nl-msg'),
+        hp=document.getElementById('nl-website'), btn=f.querySelector('button[type="submit"]');
+    var email=(inp.value||'').trim();
+    if(!email||!inp.checkValidity()){msg.textContent='Please enter a valid email address.';inp.focus();return;}
+    if(btn){btn.disabled=true;}
+    msg.textContent='Subscribing...';
+    fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,website:hp?hp.value:'',source:'homepage'})})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(data){return data||{};});})
+      .then(function(data){
+        msg.textContent=data.message||data.error||'Subscription is temporarily unavailable. Please try again shortly.';
+        if(data.ok){inp.value='';}
+      })
+      .catch(function(){msg.textContent='Subscription is temporarily unavailable. Please try again shortly.';})
+      .finally(function(){if(btn){btn.disabled=false;}});
+  });}
 })();
 """
 
@@ -483,7 +494,7 @@ def render_index(cases: list[dict], base: str) -> str:
   <div class="wrap">
     <div class="newsletter">
       <div>
-        <span class="slot-label">Prototype signup</span>
+        <span class="slot-label">Weekly Newsletter</span>
         <h2 id="nl-h">Weekly BB Studio notes</h2>
         <p>One tested AI workflow and one real failure mode, every week.</p>
       </div>
@@ -491,6 +502,7 @@ def render_index(cases: list[dict], base: str) -> str:
         <form class="nl-form" id="nl-form" novalidate>
           <label for="nl-email" hidden>Email address</label>
           <input id="nl-email" type="email" placeholder="you@example.com" autocomplete="off" required>
+          <input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
           <button class="btn btn-primary" type="submit">Subscribe</button>
         </form>
         <p class="nl-msg" id="nl-msg" aria-live="polite"></p>
