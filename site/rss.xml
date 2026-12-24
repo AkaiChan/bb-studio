@@ -2,70 +2,70 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>BB Studio</title>
-    <link>https://bb-studio.pages.dev/</link>
+    <link>https://bb-studio-90j.pages.dev/</link>
     <description>Practical AI workflows, small tools, and verified field notes.</description>
     <language>en</language>
-    <atom:link href="https://bb-studio.pages.dev/rss.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://bb-studio-90j.pages.dev/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Reference-Lines Financial Chart Workflow (non-advisory)</title>
-      <link>https://bb-studio.pages.dev/cases/reference-lines-chart-workflow.html</link>
-      <guid isPermaLink="true">https://bb-studio.pages.dev/cases/reference-lines-chart-workflow.html</guid>
+      <link>https://bb-studio-90j.pages.dev/cases/reference-lines-chart-workflow.html</link>
+      <guid isPermaLink="true">https://bb-studio-90j.pages.dev/cases/reference-lines-chart-workflow.html</guid>
       <category>Tool</category>
       <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
       <description>A Python and cache workflow that computes reference trend lines and a weekly channel for a stock or ETF from daily price data, for reference only and not investment advice. Known limitation: Not investment advice. The formulas are a reference implementation of a user-provided method, not a verified copy of any official app. yfinance is an unofficial interface and data may be missing, revised or delayed. Avoiding future rows is not a full point-in-time backtest, and holidays or half-days are not detected automatically.</description>
     </item>
     <item>
       <title>BB Loop / Second Brain Starter Vault</title>
-      <link>https://bb-studio.pages.dev/cases/bb-loop-second-brain-starter.html</link>
-      <guid isPermaLink="true">https://bb-studio.pages.dev/cases/bb-loop-second-brain-starter.html</guid>
+      <link>https://bb-studio-90j.pages.dev/cases/bb-loop-second-brain-starter.html</link>
+      <guid isPermaLink="true">https://bb-studio-90j.pages.dev/cases/bb-loop-second-brain-starter.html</guid>
       <category>Tool</category>
       <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
       <description>An open-source Obsidian starter vault that combines PARA for action and Zettelkasten for lasting notes, set up so a coding agent can help maintain it. Known limitation: It is a vault template, not an app, so habits and upkeep are still up to the user. Private notes should never be pushed to a public fork. The BB Loop review offer is still being tested by its creator and a small circle of friends.</description>
     </item>
     <item>
       <title>Brief Number-Verification Script</title>
-      <link>https://bb-studio.pages.dev/cases/brief-number-verification-script.html</link>
-      <guid isPermaLink="true">https://bb-studio.pages.dev/cases/brief-number-verification-script.html</guid>
+      <link>https://bb-studio-90j.pages.dev/cases/brief-number-verification-script.html</link>
+      <guid isPermaLink="true">https://bb-studio-90j.pages.dev/cases/brief-number-verification-script.html</guid>
       <category>Tool</category>
       <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
       <description>A deterministic pre-filter that extracts every number from a news brief and lists only those it cannot trace to that story&#x27;s saved source text. Known limitation: It is a shadow trial and does not change formal publishing. It is a literal pre-filter, not a semantic check of units, definitions or timing, and a literal match does not prove the number is used correctly. Paragraphs that cite sources outside the compared set still need a human look.</description>
     </item>
     <item>
       <title>Deterministic Token Budget Gate CLI</title>
-      <link>https://bb-studio.pages.dev/cases/deterministic-token-budget-gate.html</link>
-      <guid isPermaLink="true">https://bb-studio.pages.dev/cases/deterministic-token-budget-gate.html</guid>
+      <link>https://bb-studio-90j.pages.dev/cases/deterministic-token-budget-gate.html</link>
+      <guid isPermaLink="true">https://bb-studio-90j.pages.dev/cases/deterministic-token-budget-gate.html</guid>
       <category>Tool</category>
       <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
       <description>A small non-LLM Python command that estimates the token cost of a task before it is dispatched to another agent and records real usage afterward. Known limitation: It returns a decision only; it cannot forcibly stop an agent that is already running. Output size is estimated from history, so it can be off for unusual tasks. Its estimates are separate from the provider&#x27;s plan-usage meter and do not show actual plan usage. If the tokenizer is unavailable it falls back to a character-based approximation.</description>
     </item>
     <item>
       <title>LLM Wiki Knowledge Loop</title>
-      <link>https://bb-studio.pages.dev/cases/llm-wiki-knowledge-loop.html</link>
-      <guid isPermaLink="true">https://bb-studio.pages.dev/cases/llm-wiki-knowledge-loop.html</guid>
+      <link>https://bb-studio-90j.pages.dev/cases/llm-wiki-knowledge-loop.html</link>
+      <guid isPermaLink="true">https://bb-studio-90j.pages.dev/cases/llm-wiki-knowledge-loop.html</guid>
       <category>Workflow</category>
       <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
       <description>A markdown wiki that an assistant keeps compiled and current between raw sources and the user, maintained by weekly ingest and lint runs. Known limitation: Quality depends on the assistant writing accurate summaries with sources; it is not an automatic guarantee. Earlier, the wiki went about two months without updates because writes happened only on request. It does not commit to version control or sync with other note vaults on its own.</description>
     </item>
     <item>
       <title>Shadow Second-Opinion Quality Gate</title>
-      <link>https://bb-studio.pages.dev/cases/shadow-second-opinion-quality-gate.html</link>
-      <guid isPermaLink="true">https://bb-studio.pages.dev/cases/shadow-second-opinion-quality-gate.html</guid>
+      <link>https://bb-studio-90j.pages.dev/cases/shadow-second-opinion-quality-gate.html</link>
+      <guid isPermaLink="true">https://bb-studio-90j.pages.dev/cases/shadow-second-opinion-quality-gate.html</guid>
       <category>Workflow</category>
       <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
       <description>A second AI model checks one sentence from a delivered brief against its source, in shadow mode, and stays silent unless it disagrees or is unsure. Known limitation: It is a shadow observation only and is not part of formal publishing. It checks single sentences, not whole briefs, and agreement with the reference does not prove the brief is correct. Model cost per check was not recorded.</description>
     </item>
     <item>
       <title>Automated Newsroom Pipeline: Collector to Budget Gate to Editor</title>
-      <link>https://bb-studio.pages.dev/cases/automated-newsroom-pipeline.html</link>
-      <guid isPermaLink="true">https://bb-studio.pages.dev/cases/automated-newsroom-pipeline.html</guid>
+      <link>https://bb-studio-90j.pages.dev/cases/automated-newsroom-pipeline.html</link>
+      <guid isPermaLink="true">https://bb-studio-90j.pages.dev/cases/automated-newsroom-pipeline.html</guid>
       <category>Workflow</category>
       <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
       <description>A daily morning brief produced by two specialist agents in a fixed order, with an orchestrator that dispatches, checks the token budget, and delivers the editor&#x27;s text unchanged. Known limitation: Output quality depends on what the Collector puts in the pool; if a supporting sentence is missing, later number checks flag it. Some community sources block automated access, so parts of related briefs can be missing and must be reported honestly. The stock-market variant is designed the same way but in practice has been produced by a fallback runner.</description>
     </item>
     <item>
       <title>Three-Agent Async Handoff Charter</title>
-      <link>https://bb-studio.pages.dev/cases/three-agent-async-handoff-charter.html</link>
-      <guid isPermaLink="true">https://bb-studio.pages.dev/cases/three-agent-async-handoff-charter.html</guid>
+      <link>https://bb-studio-90j.pages.dev/cases/three-agent-async-handoff-charter.html</link>
+      <guid isPermaLink="true">https://bb-studio-90j.pages.dev/cases/three-agent-async-handoff-charter.html</guid>
       <category>Workflow</category>
       <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
       <description>Three different AI assistants work on shared task sheets asynchronously, claim work freely, and only hand back to a human after every agent has signed off. Known limitation: The agents do not talk to each other in real time; progress depends on scheduled inspections, so a task can wait until the next check. Sign-off shows participation, not correctness, and the human still makes every final decision. This setup has run for only a few shared tasks so far.</description>

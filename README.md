@@ -10,10 +10,10 @@ Requires Python 3 (stdlib only):
 python3 scripts/validate_and_build.py
 ```
 
-This validates every JSON file in `content/cases/` and, if all cases pass, writes the static site to `site/`. The default base URL is `https://bb-studio.pages.dev`. Override it with `--base-url` when needed:
+This validates every JSON file in `content/cases/` and, if all cases pass, writes the static site to `site/`. The default base URL is `https://bb-studio-90j.pages.dev`. Override it with `--base-url` when needed:
 
 ```bash
-python3 scripts/validate_and_build.py --base-url https://bb-studio.pages.dev
+python3 scripts/validate_and_build.py --base-url https://bb-studio-90j.pages.dev
 ```
 
 Validate without writing output:
@@ -27,7 +27,7 @@ python3 scripts/validate_and_build.py --check-file content/cases/bb-loop-second-
 
 | Setting | Value |
 | --- | --- |
-| Build command | `python3 scripts/validate_and_build.py --base-url https://bb-studio.pages.dev` |
+| Build command | `python3 scripts/validate_and_build.py --base-url https://bb-studio-90j.pages.dev` |
 | Build output directory | `site` |
 
 Canonical links, `sitemap.xml`, `rss.xml`, and `robots.txt` are generated from that base URL.

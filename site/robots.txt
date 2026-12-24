@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bb-studio.pages.dev/sitemap.xml
+Sitemap: https://bb-studio-90j.pages.dev/sitemap.xml
