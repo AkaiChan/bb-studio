@@ -1,0 +1,22 @@
+{
+  "id": "case-009",
+  "slug": "codemachine-cli-agent-workflows",
+  "title": "CodeMachine-CLI: Orchestrate Terminal AI Coding Agents into Repeatable Workflows",
+  "category": "tool",
+  "one_liner": "Turns ad-hoc, multi-step AI coding CLI sessions into persistent, repeatable workflows that can pause, resume, and run without constant manual re-prompting.",
+  "problem": "Every time a developer uses an AI coding agent for a multi-step task (research, design, code, review), the process lives only in their head. Starting a new session means re-explaining the workflow, manually managing when to clear context, and babysitting long-running executions. CodeMachine-CLI captures those steps as reusable, persistent agent workflows right in the terminal.",
+  "how_it_works": [
+    "Install the CLI globally via npm (npm i -g codemachine); recent releases (v0.7.0+) migrated the internal runtime to Bun for standalone cross-platform distribution.",
+    "Install and authenticate at least one supported CLI-based AI engine (Claude Code, Claude Code Router / CCR, OpenCode CLI, or Cursor CLI).",
+    "Define a workflow interactively with the default Ali Workflow Builder, or author a custom template specifying agent roles, prompts, and loop/step-back behaviors.",
+    "Run the workflow from the terminal so CodeMachine spawns the underlying CLI engines, centralizes prompts and context via file-based and session memory, and logs execution history (status, duration, token usage, session IDs) to a local SQLite registry (registry.db) with native concurrency handling.",
+    "Pause mid-execution for manual review checkpoints or resume after interruptions and crashes without losing state."
+  ],
+  "tools_stack": ["CodeMachine-CLI", "npm / Bun", "Claude Code / CCR / OpenCode CLI / Cursor CLI", "Local SQLite registry (registry.db)"],
+  "reproducibility": "Reproducible across supported desktop platforms (Linux, macOS, and Windows per v0.7.0 releases) by installing CodeMachine-CLI globally, authenticating at least one supported CLI coding agent, and running either the built-in Ali Workflow Builder or a custom workflow template.",
+  "limitation": "This is a developer-focused CLI orchestration layer, not a no-code or browser-based automation tool; you still need clear project specifications and at least one configured AI coding CLI. In addition, custom workflow templates have strict validation rules where an invalid field can cause a template to silently disappear from the picker without showing an error.",
+  "verification_status": "prototype",
+  "source_url": "https://github.com/moazbuilds/CodeMachine-CLI",
+  "tags": ["ai-agents", "workflow", "cli-tools", "automation"],
+  "updated_at": "2026-12-24"
+}
