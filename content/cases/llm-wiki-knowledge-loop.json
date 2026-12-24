@@ -1,0 +1,24 @@
+{
+  "id": "case-004",
+  "slug": "llm-wiki-knowledge-loop",
+  "title": "LLM Wiki Knowledge Loop",
+  "category": "workflow",
+  "one_liner": "A markdown wiki that an assistant keeps compiled and current between raw sources and the user, maintained by weekly ingest and lint runs.",
+  "problem": "Retrieval that re-fetches fragments on every question loses decisions made earlier. Without a fixed write routine, a personal knowledge base can go months without updates.",
+  "how_it_works": [
+    "Three layers: raw sources that are never modified, a wiki written by the assistant, and a schema that records the maintenance rules.",
+    "Ingest: read a source, update the affected pages, then update the index and the log.",
+    "Query: start from the index, drill into pages, and save good answers back.",
+    "Lint: look for contradictions, stale pages, orphan pages and missing pages.",
+    "A weekly scheduled run writes lasting decisions only when there is something new, then lints.",
+    "Daily brief text is kept out so the wiki stays focused on durable decisions.",
+    "If nothing new was written and nothing needs a decision, the run stays quiet."
+  ],
+  "tools_stack": ["Markdown files", "Index and log pages", "Schema conventions", "Weekly scheduled agent run", "Lint checks"],
+  "reproducibility": "Create raw/, wiki/ and a SCHEMA file, adopt the ingest, query and lint operations, and schedule a periodic maintenance pass that writes only durable decisions.",
+  "limitation": "Quality depends on the assistant writing accurate summaries with sources; it is not an automatic guarantee. Earlier, the wiki went about two months without updates because writes happened only on request. It does not commit to version control or sync with other note vaults on its own.",
+  "verification_status": "verified",
+  "source_url": null,
+  "tags": ["knowledge-base", "markdown", "wiki", "maintenance", "lint"],
+  "updated_at": "2026-12-24"
+}

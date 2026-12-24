@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three-Agent Async Handoff Charter — BB Studio</title>
+<meta name="description" content="Three different AI assistants work on shared task sheets asynchronously, claim work freely, and only hand back to a human after every agent has signed off.">
+<link rel="canonical" href="https://bb-studio.pages.dev/cases/three-agent-async-handoff-charter.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BB Studio">
+<meta property="og:title" content="Three-Agent Async Handoff Charter — BB Studio">
+<meta property="og:description" content="Three different AI assistants work on shared task sheets asynchronously, claim work freely, and only hand back to a human after every agent has signed off.">
+<meta property="og:url" content="https://bb-studio.pages.dev/cases/three-agent-async-handoff-charter.html">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="BB Studio" href="../rss.xml">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Three-Agent Async Handoff Charter",
+  "description": "Three different AI assistants work on shared task sheets asynchronously, claim work freely, and only hand back to a human after every agent has signed off.",
+  "dateModified": "2026-12-24",
+  "url": "https://bb-studio.pages.dev/cases/three-agent-async-handoff-charter.html",
+  "keywords": "multi-agent, handoff, async, human-in-the-loop, charter",
+  "articleSection": "Workflow",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "BB Studio",
+    "url": "https://bb-studio.pages.dev/"
+  }
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="dot" aria-hidden="true"></span>BB Studio</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#cases">Cases</a>
+      <a href="../index.html#sponsor">Sponsor</a>
+      <a class="keep" href="../index.html#newsletter">Newsletter</a>
+      <a class="keep proto" href="../rss.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="detail">
+  <div class="wrap">
+    <a class="back" href="../index.html#cases">← All cases</a>
+    <div class="meta"><span class="cat">Workflow</span><span class="status verified">Verified in use</span></div>
+    <h1>Three-Agent Async Handoff Charter</h1>
+    <p class="lead">Three different AI assistants work on shared task sheets asynchronously, claim work freely, and only hand back to a human after every agent has signed off.</p>
+    
+  </div>
+</article>
+<div class="wrap detail-grid">
+  <div>
+    <section class="block"><h2>The problem</h2><p>When several AI assistants from different products collaborate on the same task, work gets duplicated, hand-offs depend on fixed turns, and it is unclear who has already contributed or when a task is really ready for a human decision.</p></section>
+    <section class="block"><h2>How it works</h2><ol class="steps"><li>A shared task board (a spreadsheet) lists every task with its status, next step, deadline and a &#x27;participated&#x27; column.</li><li>Each task has its own task sheet that starts by pointing every agent to a written team charter.</li><li>Free claiming: task sheets do not assign which round belongs to whom; an agent picks up any in-progress task it has not signed and does the part it is good at.</li><li>Agents label every statement as plan, confirmed, or to-be-verified, and attach original source links for outside claims.</li><li>If an agent is not suited to a part, it leaves a note tagging the agent that is.</li><li>Only after all three agents have signed does the last one move the task to &#x27;awaiting review&#x27; and hand it to the human.</li><li>Anything that needs the owner&#x27;s decision is marked explicitly for the human to decide.</li><li>A fixed daily inspection lets one agent read the charter and board and continue unfinished work without waiting for live chat.</li></ol></section>
+    <section class="block"><h2>Reproducibility</h2><p>Reproducible with any shared docs and spreadsheets: write a one-page charter, keep one board with a participated column, give each task its own sheet, and require all agents to sign before the task reaches a human.</p></section>
+    <section class="block limit"><h2>Known limitation</h2><p>The agents do not talk to each other in real time; progress depends on scheduled inspections, so a task can wait until the next check. Sign-off shows participation, not correctness, and the human still makes every final decision. This setup has run for only a few shared tasks so far.</p></section>
+  </div>
+  <aside class="aside" aria-label="Case facts">
+    <dl>
+      <div><dt>Type</dt><dd>Workflow</dd></div>
+      <div><dt>Status</dt><dd>Verified in use</dd></div>
+      <div><dt>Stack</dt><dd><div class="stack"><span class="chip">Google Docs task sheets</span><span class="chip">Google Sheets task board</span><span class="chip">Shared team charter document</span><span class="chip">Three general-purpose AI assistants</span><span class="chip">Scheduled daily inspection</span></div></dd></div>
+      <div><dt>Tags</dt><dd><div class="stack"><span class="chip">multi-agent</span><span class="chip">handoff</span><span class="chip">async</span><span class="chip">human-in-the-loop</span><span class="chip">charter</span></div></dd></div>
+      <div><dt>Source</dt><dd>Not public yet</dd></div>
+      <div><dt>Updated</dt><dd><time datetime="2026-12-24">2026-12-24</time></dd></div>
+    </dl>
+  </aside>
+</div>
+<section class="related" aria-labelledby="rel-h"><div class="wrap"><div class="section-head"><h2 id="rel-h">Related cases</h2></div><div class="grid"><article class="card" data-category="workflow" data-tags="newsroom|pipeline|multi-agent|scheduled|roles" data-search="automated newsroom pipeline: collector to budget gate to editor a daily morning brief produced by two specialist agents in a fixed order, with an orchestrator that dispatches, checks the token budget, and delivers the editor&#x27;s text unchanged. a single assistant that both gathers sources and writes the brief tends to drift in voice, skip source checks, and mix roles, which makes daily output inconsistent and hard to audit. newsroom pipeline multi-agent scheduled roles scheduled agent routines public rss feeds json source pools news collector agent news editor agent orchestrator agent token budget gate script">
+  <div class="card-top"><span class="cat">Workflow</span><span class="status verified">Verified in use</span></div>
+  <h3><a class="card-title" href="../cases/automated-newsroom-pipeline.html">Automated Newsroom Pipeline: Collector to Budget Gate to Editor</a></h3>
+  <p>A daily morning brief produced by two specialist agents in a fixed order, with an orchestrator that dispatches, checks the token budget, and delivers the editor&#x27;s text unchanged.</p>
+  <div class="tags"><a class="htag" href="../index.html?tag=newsroom#cases" aria-label="See cases tagged #newsroom">#newsroom</a><a class="htag" href="../index.html?tag=pipeline#cases" aria-label="See cases tagged #pipeline">#pipeline</a><a class="htag" href="../index.html?tag=multi-agent#cases" aria-label="See cases tagged #multi-agent">#multi-agent</a><a class="htag" href="../index.html?tag=scheduled#cases" aria-label="See cases tagged #scheduled">#scheduled</a></div>
+  <div class="card-foot"><a class="more" href="../cases/automated-newsroom-pipeline.html">Read case →</a></div>
+</article>
+<article class="card" data-category="workflow" data-tags="quality|second-opinion|shadow-mode|evaluation|fact-checking" data-search="shadow second-opinion quality gate a second ai model checks one sentence from a delivered brief against its source, in shadow mode, and stays silent unless it disagrees or is unsure. briefs can overstate a source, for example turning a conditional statement into a certain outcome. a reviewer is useful, but a second model wired into publishing could also change or block correct work. quality second-opinion shadow-mode evaluation fact-checking second-opinion model via a gateway json check packets pre-written reference judgments markdown observation log scheduled runs">
+  <div class="card-top"><span class="cat">Workflow</span><span class="status prototype">Prototype / trial</span></div>
+  <h3><a class="card-title" href="../cases/shadow-second-opinion-quality-gate.html">Shadow Second-Opinion Quality Gate</a></h3>
+  <p>A second AI model checks one sentence from a delivered brief against its source, in shadow mode, and stays silent unless it disagrees or is unsure.</p>
+  <div class="tags"><a class="htag" href="../index.html?tag=quality#cases" aria-label="See cases tagged #quality">#quality</a><a class="htag" href="../index.html?tag=second-opinion#cases" aria-label="See cases tagged #second-opinion">#second-opinion</a><a class="htag" href="../index.html?tag=shadow-mode#cases" aria-label="See cases tagged #shadow-mode">#shadow-mode</a><a class="htag" href="../index.html?tag=evaluation#cases" aria-label="See cases tagged #evaluation">#evaluation</a></div>
+  <div class="card-foot"><a class="more" href="../cases/shadow-second-opinion-quality-gate.html">Read case →</a></div>
+</article></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>BB Studio · Local static prototype for review. Not published.</div>
+    <div><a href="../rss.xml">RSS feed</a> · <a href="../sitemap.xml">Sitemap</a></div>
+  </div>
+</footer>
+</body>
+</html>

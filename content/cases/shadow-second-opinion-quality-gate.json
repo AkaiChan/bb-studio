@@ -1,0 +1,24 @@
+{
+  "id": "case-003",
+  "slug": "shadow-second-opinion-quality-gate",
+  "title": "Shadow Second-Opinion Quality Gate",
+  "category": "workflow",
+  "one_liner": "A second AI model checks one sentence from a delivered brief against its source, in shadow mode, and stays silent unless it disagrees or is unsure.",
+  "problem": "Briefs can overstate a source, for example turning a conditional statement into a certain outcome. A reviewer is useful, but a second model wired into publishing could also change or block correct work.",
+  "how_it_works": [
+    "On scheduled days, one sentence is picked from an already delivered brief.",
+    "A test sentence is sometimes added on purpose, for example one that overstates the source.",
+    "An expected judgment is written down beforehand and stored separately from the packet sent to the checker.",
+    "The packet goes through a single gateway to the second-opinion model, with one inference and no retry.",
+    "The result is compared with the prepared reference and written to an observation log.",
+    "The owner is told only when the judgment differs, confidence is clearly low, or a new usage observation appears.",
+    "The checker never edits, blocks, or publishes anything."
+  ],
+  "tools_stack": ["Second-opinion model via a gateway", "JSON check packets", "Pre-written reference judgments", "Markdown observation log", "Scheduled runs"],
+  "reproducibility": "Run a second model only as an observer: freeze the expected answer before the check, keep it out of the model's input, log every result, and define in advance when a human should be notified.",
+  "limitation": "It is a shadow observation only and is not part of formal publishing. It checks single sentences, not whole briefs, and agreement with the reference does not prove the brief is correct. Model cost per check was not recorded.",
+  "verification_status": "prototype",
+  "source_url": null,
+  "tags": ["quality", "second-opinion", "shadow-mode", "evaluation", "fact-checking"],
+  "updated_at": "2026-12-24"
+}

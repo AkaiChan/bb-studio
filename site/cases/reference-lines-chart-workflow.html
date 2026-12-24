@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference-Lines Financial Chart Workflow (non-advisory) — BB Studio</title>
+<meta name="description" content="A Python and cache workflow that computes reference trend lines and a weekly channel for a stock or ETF from daily price data, for reference only and not investment advice.">
+<link rel="canonical" href="https://bb-studio.pages.dev/cases/reference-lines-chart-workflow.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BB Studio">
+<meta property="og:title" content="Reference-Lines Financial Chart Workflow (non-advisory) — BB Studio">
+<meta property="og:description" content="A Python and cache workflow that computes reference trend lines and a weekly channel for a stock or ETF from daily price data, for reference only and not investment advice.">
+<meta property="og:url" content="https://bb-studio.pages.dev/cases/reference-lines-chart-workflow.html">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="BB Studio" href="../rss.xml">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Reference-Lines Financial Chart Workflow (non-advisory)",
+  "description": "A Python and cache workflow that computes reference trend lines and a weekly channel for a stock or ETF from daily price data, for reference only and not investment advice.",
+  "dateModified": "2026-12-24",
+  "url": "https://bb-studio.pages.dev/cases/reference-lines-chart-workflow.html",
+  "keywords": "finance, charts, python, data-quality, non-advisory",
+  "articleSection": "Tool",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "BB Studio",
+    "url": "https://bb-studio.pages.dev/"
+  }
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="dot" aria-hidden="true"></span>BB Studio</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#cases">Cases</a>
+      <a href="../index.html#sponsor">Sponsor</a>
+      <a class="keep" href="../index.html#newsletter">Newsletter</a>
+      <a class="keep proto" href="../rss.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="detail">
+  <div class="wrap">
+    <a class="back" href="../index.html#cases">← All cases</a>
+    <div class="meta"><span class="cat">Tool</span><span class="status verified">Verified in use</span></div>
+    <h1>Reference-Lines Financial Chart Workflow (non-advisory)</h1>
+    <p class="lead">A Python and cache workflow that computes reference trend lines and a weekly channel for a stock or ETF from daily price data, for reference only and not investment advice.</p>
+    <span class="nonadvisory">For reference only · not investment advice</span>
+  </div>
+</article>
+<div class="wrap detail-grid">
+  <div>
+    <section class="block"><h2>The problem</h2><p>Recalculating chart reference lines by hand or by asking a language model to process full price histories is slow, inconsistent, and hard to check against other sources.</p></section>
+    <section class="block"><h2>How it works</h2><ol class="steps"><li>Code downloads, caches and computes; the assistant reads only a compact JSON summary instead of recalculating full price data.</li><li>It fits a least-squares trend over a 42-calendar-month window and draws reference lines at one and two standard deviations around it.</li><li>It computes a 20-week channel from completed weeks strictly before the evaluation week.</li><li>It flags a re-entry event only when price returns inside the channel from outside and meets a configurable z-score condition.</li><li>It checks that the target day has closed and validates price data, failing closed on suspicious flat zero-volume rows.</li><li>Distinct exit codes separate not-closed, fetch failure, missing target day, data-quality problems and missing offline cache.</li><li>Target-day prices are spot-checked against an independent exchange source.</li></ol></section>
+    <section class="block"><h2>Reproducibility</h2><p>The script, README and unit tests define the formulas and parameters, so a run can be repeated offline from cache for the same day.</p></section>
+    <section class="block limit"><h2>Known limitation</h2><p>Not investment advice. The formulas are a reference implementation of a user-provided method, not a verified copy of any official app. yfinance is an unofficial interface and data may be missing, revised or delayed. Avoiding future rows is not a full point-in-time backtest, and holidays or half-days are not detected automatically.</p></section>
+  </div>
+  <aside class="aside" aria-label="Case facts">
+    <dl>
+      <div><dt>Type</dt><dd>Tool</dd></div>
+      <div><dt>Status</dt><dd>Verified in use</dd></div>
+      <div><dt>Stack</dt><dd><div class="stack"><span class="chip">Python</span><span class="chip">yfinance</span><span class="chip">pandas</span><span class="chip">Local JSON cache</span><span class="chip">Unit tests</span></div></dd></div>
+      <div><dt>Tags</dt><dd><div class="stack"><span class="chip">finance</span><span class="chip">charts</span><span class="chip">python</span><span class="chip">data-quality</span><span class="chip">non-advisory</span></div></dd></div>
+      <div><dt>Source</dt><dd>Not public yet</dd></div>
+      <div><dt>Updated</dt><dd><time datetime="2026-12-24">2026-12-24</time></dd></div>
+    </dl>
+  </aside>
+</div>
+<section class="related" aria-labelledby="rel-h"><div class="wrap"><div class="section-head"><h2 id="rel-h">Related cases</h2></div><div class="grid"><article class="card" data-category="tool" data-tags="tokens|budget|cli|python|cost-control" data-search="deterministic token budget gate cli a small non-llm python command that estimates the token cost of a task before it is dispatched to another agent and records real usage afterward. dispatching work to downstream agents without any cost check makes token use unpredictable, and asking a language model to estimate cost adds cost of its own. tokens budget cli python cost-control python standard library tiktoken tokenizer json config, ledger and history files command-line interface">
+  <div class="card-top"><span class="cat">Tool</span><span class="status verified">Verified in use</span></div>
+  <h3><a class="card-title" href="../cases/deterministic-token-budget-gate.html">Deterministic Token Budget Gate CLI</a></h3>
+  <p>A small non-LLM Python command that estimates the token cost of a task before it is dispatched to another agent and records real usage afterward.</p>
+  <div class="tags"><a class="htag" href="../index.html?tag=tokens#cases" aria-label="See cases tagged #tokens">#tokens</a><a class="htag" href="../index.html?tag=budget#cases" aria-label="See cases tagged #budget">#budget</a><a class="htag" href="../index.html?tag=cli#cases" aria-label="See cases tagged #cli">#cli</a><a class="htag" href="../index.html?tag=python#cases" aria-label="See cases tagged #python">#python</a></div>
+  <div class="card-foot"><a class="more" href="../cases/deterministic-token-budget-gate.html">Read case →</a></div>
+</article>
+<article class="card" data-category="tool" data-tags="verification|numbers|quality|python|shadow-mode" data-search="brief number-verification script a deterministic pre-filter that extracts every number from a news brief and lists only those it cannot trace to that story&#x27;s saved source text. manual checks missed numbers that were mistranslated or not backed by a saved source sentence, while naive literal matching flagged every legitimate unit conversion and buried the real mistakes. verification numbers quality python shadow-mode python standard library json source pools markdown briefs editor conversion tables">
+  <div class="card-top"><span class="cat">Tool</span><span class="status prototype">Prototype / trial</span></div>
+  <h3><a class="card-title" href="../cases/brief-number-verification-script.html">Brief Number-Verification Script</a></h3>
+  <p>A deterministic pre-filter that extracts every number from a news brief and lists only those it cannot trace to that story&#x27;s saved source text.</p>
+  <div class="tags"><a class="htag" href="../index.html?tag=verification#cases" aria-label="See cases tagged #verification">#verification</a><a class="htag" href="../index.html?tag=numbers#cases" aria-label="See cases tagged #numbers">#numbers</a><a class="htag" href="../index.html?tag=quality#cases" aria-label="See cases tagged #quality">#quality</a><a class="htag" href="../index.html?tag=python#cases" aria-label="See cases tagged #python">#python</a></div>
+  <div class="card-foot"><a class="more" href="../cases/brief-number-verification-script.html">Read case →</a></div>
+</article></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>BB Studio · Local static prototype for review. Not published.</div>
+    <div><a href="../rss.xml">RSS feed</a> · <a href="../sitemap.xml">Sitemap</a></div>
+  </div>
+</footer>
+</body>
+</html>

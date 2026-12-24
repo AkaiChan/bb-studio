@@ -1,0 +1,24 @@
+{
+  "id": "case-002",
+  "slug": "automated-newsroom-pipeline",
+  "title": "Automated Newsroom Pipeline: Collector to Budget Gate to Editor",
+  "category": "workflow",
+  "one_liner": "A daily morning brief produced by two specialist agents in a fixed order, with an orchestrator that dispatches, checks the token budget, and delivers the editor's text unchanged.",
+  "problem": "A single assistant that both gathers sources and writes the brief tends to drift in voice, skip source checks, and mix roles, which makes daily output inconsistent and hard to audit.",
+  "how_it_works": [
+    "A scheduled run creates a task id for the day and dispatches the News Collector.",
+    "The Collector gathers items from public RSS feeds into a source pool, grouped into lanes: technology/AI, world news, and one good-news item.",
+    "The world lane deliberately mixes topics so it does not become a daily conflict digest.",
+    "Before dispatching, the orchestrator runs a non-LLM budget gate that estimates tokens and sets an output cap.",
+    "The News Editor writes the short narrative brief only from the pool.",
+    "The orchestrator never collects or rewrites the brief itself; it delivers the Editor's text verbatim with a plain-text copy.",
+    "A quick daily quality check decides whether a group review is needed; reviews happen only when something is off."
+  ],
+  "tools_stack": ["Scheduled agent routines", "Public RSS feeds", "JSON source pools", "News Collector agent", "News Editor agent", "Orchestrator agent", "Token budget gate script"],
+  "reproducibility": "The pattern transfers to any recurring digest: split gathering and writing into separate roles, keep a saved source pool as the contract between them, and let an orchestrator only dispatch and deliver.",
+  "limitation": "Output quality depends on what the Collector puts in the pool; if a supporting sentence is missing, later number checks flag it. Some community sources block automated access, so parts of related briefs can be missing and must be reported honestly. The stock-market variant is designed the same way but in practice has been produced by a fallback runner.",
+  "verification_status": "verified",
+  "source_url": null,
+  "tags": ["newsroom", "pipeline", "multi-agent", "scheduled", "roles"],
+  "updated_at": "2026-12-24"
+}

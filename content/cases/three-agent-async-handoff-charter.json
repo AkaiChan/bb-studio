@@ -1,0 +1,25 @@
+{
+  "id": "case-001",
+  "slug": "three-agent-async-handoff-charter",
+  "title": "Three-Agent Async Handoff Charter",
+  "category": "workflow",
+  "one_liner": "Three different AI assistants work on shared task sheets asynchronously, claim work freely, and only hand back to a human after every agent has signed off.",
+  "problem": "When several AI assistants from different products collaborate on the same task, work gets duplicated, hand-offs depend on fixed turns, and it is unclear who has already contributed or when a task is really ready for a human decision.",
+  "how_it_works": [
+    "A shared task board (a spreadsheet) lists every task with its status, next step, deadline and a 'participated' column.",
+    "Each task has its own task sheet that starts by pointing every agent to a written team charter.",
+    "Free claiming: task sheets do not assign which round belongs to whom; an agent picks up any in-progress task it has not signed and does the part it is good at.",
+    "Agents label every statement as plan, confirmed, or to-be-verified, and attach original source links for outside claims.",
+    "If an agent is not suited to a part, it leaves a note tagging the agent that is.",
+    "Only after all three agents have signed does the last one move the task to 'awaiting review' and hand it to the human.",
+    "Anything that needs the owner's decision is marked explicitly for the human to decide.",
+    "A fixed daily inspection lets one agent read the charter and board and continue unfinished work without waiting for live chat."
+  ],
+  "tools_stack": ["Google Docs task sheets", "Google Sheets task board", "Shared team charter document", "Three general-purpose AI assistants", "Scheduled daily inspection"],
+  "reproducibility": "Reproducible with any shared docs and spreadsheets: write a one-page charter, keep one board with a participated column, give each task its own sheet, and require all agents to sign before the task reaches a human.",
+  "limitation": "The agents do not talk to each other in real time; progress depends on scheduled inspections, so a task can wait until the next check. Sign-off shows participation, not correctness, and the human still makes every final decision. This setup has run for only a few shared tasks so far.",
+  "verification_status": "verified",
+  "source_url": null,
+  "tags": ["multi-agent", "handoff", "async", "human-in-the-loop", "charter"],
+  "updated_at": "2026-12-24"
+}

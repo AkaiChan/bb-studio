@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BB Studio — AI Workflows &amp; Small Tools</title>
+<meta name="description" content="Practical AI workflows, small tools, and verified field notes.">
+<link rel="canonical" href="https://bb-studio.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BB Studio">
+<meta property="og:title" content="BB Studio — AI Workflows &amp; Small Tools">
+<meta property="og:description" content="Practical AI workflows, small tools, and verified field notes.">
+<meta property="og:url" content="https://bb-studio.pages.dev/">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="BB Studio" href="rss.xml">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "BB Studio",
+  "description": "Practical AI workflows, small tools, and verified field notes.",
+  "url": "https://bb-studio.pages.dev/",
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 8,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Three-Agent Async Handoff Charter",
+        "url": "https://bb-studio.pages.dev/cases/three-agent-async-handoff-charter.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Automated Newsroom Pipeline: Collector to Budget Gate to Editor",
+        "url": "https://bb-studio.pages.dev/cases/automated-newsroom-pipeline.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Shadow Second-Opinion Quality Gate",
+        "url": "https://bb-studio.pages.dev/cases/shadow-second-opinion-quality-gate.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "LLM Wiki Knowledge Loop",
+        "url": "https://bb-studio.pages.dev/cases/llm-wiki-knowledge-loop.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Deterministic Token Budget Gate CLI",
+        "url": "https://bb-studio.pages.dev/cases/deterministic-token-budget-gate.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "Brief Number-Verification Script",
+        "url": "https://bb-studio.pages.dev/cases/brief-number-verification-script.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "BB Loop / Second Brain Starter Vault",
+        "url": "https://bb-studio.pages.dev/cases/bb-loop-second-brain-starter.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "Reference-Lines Financial Chart Workflow (non-advisory)",
+        "url": "https://bb-studio.pages.dev/cases/reference-lines-chart-workflow.html"
+      }
+    ]
+  }
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>BB Studio</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#cases">Cases</a>
+      <a href="index.html#sponsor">Sponsor</a>
+      <a class="keep" href="index.html#newsletter">Newsletter</a>
+      <a class="keep proto" href="rss.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Field notes from a working multi-AI setup</p>
+    <h1>Real AI workflows and small tools, with their limits written down.</h1>
+    <p class="lead">A curated index for builders who ship with AI agents: how multi-agent work is handed off, checked and maintained, plus the small scripts and templates that keep it honest.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#cases">Browse the cases</a>
+      <a class="btn btn-ghost" href="#newsletter">Get weekly field notes</a>
+    </div>
+    <p class="hero-meta"><span><b>8</b> curated cases</span><span><b>4</b> workflows</span><span><b>4</b> tools</span><span>Every case lists <b>a known limitation</b></span></p>
+  </div>
+</section>
+
+<section id="cases" aria-labelledby="cases-h">
+  <div class="wrap">
+    <div class="section-head"><div><h2 id="cases-h">The cases</h2><p>Filter by type or tag, or search by keyword.</p></div></div>
+    <div class="controls">
+      <div class="search"><label for="q" hidden>Search cases</label><input id="q" type="search" placeholder="Search cases, tools or tags…" autocomplete="off"></div>
+      <div class="tabs" role="tablist" aria-label="Category">
+        <button class="tab" type="button" role="tab" data-cat="all" aria-selected="true">All</button>
+        <button class="tab" type="button" role="tab" data-cat="workflow" aria-selected="false">Workflows</button>
+        <button class="tab" type="button" role="tab" data-cat="tool" aria-selected="false">Tools</button>
+      </div>
+    </div>
+    <div class="tagbar" aria-label="Tag filters"><span class="lbl">Tags</span><button class="tag" type="button" data-tag="async" aria-pressed="false">#async</button><button class="tag" type="button" data-tag="budget" aria-pressed="false">#budget</button><button class="tag" type="button" data-tag="charter" aria-pressed="false">#charter</button><button class="tag" type="button" data-tag="charts" aria-pressed="false">#charts</button><button class="tag" type="button" data-tag="cli" aria-pressed="false">#cli</button><button class="tag" type="button" data-tag="cost-control" aria-pressed="false">#cost-control</button><button class="tag" type="button" data-tag="data-quality" aria-pressed="false">#data-quality</button><button class="tag" type="button" data-tag="evaluation" aria-pressed="false">#evaluation</button><button class="tag" type="button" data-tag="fact-checking" aria-pressed="false">#fact-checking</button><button class="tag" type="button" data-tag="finance" aria-pressed="false">#finance</button><button class="tag" type="button" data-tag="handoff" aria-pressed="false">#handoff</button><button class="tag" type="button" data-tag="human-in-the-loop" aria-pressed="false">#human-in-the-loop</button><button class="tag" type="button" data-tag="journaling" aria-pressed="false">#journaling</button><button class="tag" type="button" data-tag="knowledge-base" aria-pressed="false">#knowledge-base</button><button class="tag" type="button" data-tag="lint" aria-pressed="false">#lint</button><button class="tag" type="button" data-tag="maintenance" aria-pressed="false">#maintenance</button><button class="tag" type="button" data-tag="markdown" aria-pressed="false">#markdown</button><button class="tag" type="button" data-tag="multi-agent" aria-pressed="false">#multi-agent</button><button class="tag" type="button" data-tag="newsroom" aria-pressed="false">#newsroom</button><button class="tag" type="button" data-tag="non-advisory" aria-pressed="false">#non-advisory</button><button class="tag" type="button" data-tag="notes" aria-pressed="false">#notes</button><button class="tag" type="button" data-tag="numbers" aria-pressed="false">#numbers</button><button class="tag" type="button" data-tag="obsidian" aria-pressed="false">#obsidian</button><button class="tag" type="button" data-tag="open-source" aria-pressed="false">#open-source</button><button class="tag" type="button" data-tag="pipeline" aria-pressed="false">#pipeline</button><button class="tag" type="button" data-tag="python" aria-pressed="false">#python</button><button class="tag" type="button" data-tag="quality" aria-pressed="false">#quality</button><button class="tag" type="button" data-tag="roles" aria-pressed="false">#roles</button><button class="tag" type="button" data-tag="scheduled" aria-pressed="false">#scheduled</button><button class="tag" type="button" data-tag="second-brain" aria-pressed="false">#second-brain</button><button class="tag" type="button" data-tag="second-opinion" aria-pressed="false">#second-opinion</button><button class="tag" type="button" data-tag="shadow-mode" aria-pressed="false">#shadow-mode</button><button class="tag" type="button" data-tag="tokens" aria-pressed="false">#tokens</button><button class="tag" type="button" data-tag="verification" aria-pressed="false">#verification</button><button class="tag" type="button" data-tag="wiki" aria-pressed="false">#wiki</button></div>
+    <div class="countrow"><p class="count" id="count" aria-live="polite"></p><span class="active-filter" id="active-filter" hidden>Filtered by <b id="active-tag"></b><button type="button" id="clear-tag">Clear</button></span></div>
+    <div class="grid" id="grid">
+<article class="card" data-category="workflow" data-tags="multi-agent|handoff|async|human-in-the-loop|charter" data-search="three-agent async handoff charter three different ai assistants work on shared task sheets asynchronously, claim work freely, and only hand back to a human after every agent has signed off. when several ai assistants from different products collaborate on the same task, work gets duplicated, hand-offs depend on fixed turns, and it is unclear who has already contributed or when a task is really ready for a human decision. multi-agent handoff async human-in-the-loop charter google docs task sheets google sheets task board shared team charter document three general-purpose ai assistants scheduled daily inspection">
+  <div class="card-top"><span class="cat">Workflow</span><span class="status verified">Verified in use</span></div>
+  <h3><a class="card-title" href="cases/three-agent-async-handoff-charter.html">Three-Agent Async Handoff Charter</a></h3>
+  <p>Three different AI assistants work on shared task sheets asynchronously, claim work freely, and only hand back to a human after every agent has signed off.</p>
+  <div class="tags"><button class="htag" type="button" data-tag="multi-agent" aria-pressed="false" aria-label="Filter by #multi-agent">#multi-agent</button><button class="htag" type="button" data-tag="handoff" aria-pressed="false" aria-label="Filter by #handoff">#handoff</button><button class="htag" type="button" data-tag="async" aria-pressed="false" aria-label="Filter by #async">#async</button><button class="htag" type="button" data-tag="human-in-the-loop" aria-pressed="false" aria-label="Filter by #human-in-the-loop">#human-in-the-loop</button></div>
+  <div class="card-foot"><a class="more" href="cases/three-agent-async-handoff-charter.html">Read case →</a></div>
+</article>
+<article class="card" data-category="workflow" data-tags="newsroom|pipeline|multi-agent|scheduled|roles" data-search="automated newsroom pipeline: collector to budget gate to editor a daily morning brief produced by two specialist agents in a fixed order, with an orchestrator that dispatches, checks the token budget, and delivers the editor&#x27;s text unchanged. a single assistant that both gathers sources and writes the brief tends to drift in voice, skip source checks, and mix roles, which makes daily output inconsistent and hard to audit. newsroom pipeline multi-agent scheduled roles scheduled agent routines public rss feeds json source pools news collector agent news editor agent orchestrator agent token budget gate script">
+  <div class="card-top"><span class="cat">Workflow</span><span class="status verified">Verified in use</span></div>
+  <h3><a class="card-title" href="cases/automated-newsroom-pipeline.html">Automated Newsroom Pipeline: Collector to Budget Gate to Editor</a></h3>
+  <p>A daily morning brief produced by two specialist agents in a fixed order, with an orchestrator that dispatches, checks the token budget, and delivers the editor&#x27;s text unchanged.</p>
+  <div class="tags"><button class="htag" type="button" data-tag="newsroom" aria-pressed="false" aria-label="Filter by #newsroom">#newsroom</button><button class="htag" type="button" data-tag="pipeline" aria-pressed="false" aria-label="Filter by #pipeline">#pipeline</button><button class="htag" type="button" data-tag="multi-agent" aria-pressed="false" aria-label="Filter by #multi-agent">#multi-agent</button><button class="htag" type="button" data-tag="scheduled" aria-pressed="false" aria-label="Filter by #scheduled">#scheduled</button></div>
+  <div class="card-foot"><a class="more" href="cases/automated-newsroom-pipeline.html">Read case →</a></div>
+</article>
+<article class="card" data-category="workflow" data-tags="quality|second-opinion|shadow-mode|evaluation|fact-checking" data-search="shadow second-opinion quality gate a second ai model checks one sentence from a delivered brief against its source, in shadow mode, and stays silent unless it disagrees or is unsure. briefs can overstate a source, for example turning a conditional statement into a certain outcome. a reviewer is useful, but a second model wired into publishing could also change or block correct work. quality second-opinion shadow-mode evaluation fact-checking second-opinion model via a gateway json check packets pre-written reference judgments markdown observation log scheduled runs">
+  <div class="card-top"><span class="cat">Workflow</span><span class="status prototype">Prototype / trial</span></div>
+  <h3><a class="card-title" href="cases/shadow-second-opinion-quality-gate.html">Shadow Second-Opinion Quality Gate</a></h3>
+  <p>A second AI model checks one sentence from a delivered brief against its source, in shadow mode, and stays silent unless it disagrees or is unsure.</p>
+  <div class="tags"><button class="htag" type="button" data-tag="quality" aria-pressed="false" aria-label="Filter by #quality">#quality</button><button class="htag" type="button" data-tag="second-opinion" aria-pressed="false" aria-label="Filter by #second-opinion">#second-opinion</button><button class="htag" type="button" data-tag="shadow-mode" aria-pressed="false" aria-label="Filter by #shadow-mode">#shadow-mode</button><button class="htag" type="button" data-tag="evaluation" aria-pressed="false" aria-label="Filter by #evaluation">#evaluation</button></div>
+  <div class="card-foot"><a class="more" href="cases/shadow-second-opinion-quality-gate.html">Read case →</a></div>
+</article>
+<article class="card" data-category="workflow" data-tags="knowledge-base|markdown|wiki|maintenance|lint" data-search="llm wiki knowledge loop a markdown wiki that an assistant keeps compiled and current between raw sources and the user, maintained by weekly ingest and lint runs. retrieval that re-fetches fragments on every question loses decisions made earlier. without a fixed write routine, a personal knowledge base can go months without updates. knowledge-base markdown wiki maintenance lint markdown files index and log pages schema conventions weekly scheduled agent run lint checks">
+  <div class="card-top"><span class="cat">Workflow</span><span class="status verified">Verified in use</span></div>
+  <h3><a class="card-title" href="cases/llm-wiki-knowledge-loop.html">LLM Wiki Knowledge Loop</a></h3>
+  <p>A markdown wiki that an assistant keeps compiled and current between raw sources and the user, maintained by weekly ingest and lint runs.</p>
+  <div class="tags"><button class="htag" type="button" data-tag="knowledge-base" aria-pressed="false" aria-label="Filter by #knowledge-base">#knowledge-base</button><button class="htag" type="button" data-tag="markdown" aria-pressed="false" aria-label="Filter by #markdown">#markdown</button><button class="htag" type="button" data-tag="wiki" aria-pressed="false" aria-label="Filter by #wiki">#wiki</button><button class="htag" type="button" data-tag="maintenance" aria-pressed="false" aria-label="Filter by #maintenance">#maintenance</button></div>
+  <div class="card-foot"><a class="more" href="cases/llm-wiki-knowledge-loop.html">Read case →</a></div>
+</article>
+<article class="card" data-category="tool" data-tags="tokens|budget|cli|python|cost-control" data-search="deterministic token budget gate cli a small non-llm python command that estimates the token cost of a task before it is dispatched to another agent and records real usage afterward. dispatching work to downstream agents without any cost check makes token use unpredictable, and asking a language model to estimate cost adds cost of its own. tokens budget cli python cost-control python standard library tiktoken tokenizer json config, ledger and history files command-line interface">
+  <div class="card-top"><span class="cat">Tool</span><span class="status verified">Verified in use</span></div>
+  <h3><a class="card-title" href="cases/deterministic-token-budget-gate.html">Deterministic Token Budget Gate CLI</a></h3>
+  <p>A small non-LLM Python command that estimates the token cost of a task before it is dispatched to another agent and records real usage afterward.</p>
+  <div class="tags"><button class="htag" type="button" data-tag="tokens" aria-pressed="false" aria-label="Filter by #tokens">#tokens</button><button class="htag" type="button" data-tag="budget" aria-pressed="false" aria-label="Filter by #budget">#budget</button><button class="htag" type="button" data-tag="cli" aria-pressed="false" aria-label="Filter by #cli">#cli</button><button class="htag" type="button" data-tag="python" aria-pressed="false" aria-label="Filter by #python">#python</button></div>
+  <div class="card-foot"><a class="more" href="cases/deterministic-token-budget-gate.html">Read case →</a></div>
+</article>
+<article class="card" data-category="tool" data-tags="verification|numbers|quality|python|shadow-mode" data-search="brief number-verification script a deterministic pre-filter that extracts every number from a news brief and lists only those it cannot trace to that story&#x27;s saved source text. manual checks missed numbers that were mistranslated or not backed by a saved source sentence, while naive literal matching flagged every legitimate unit conversion and buried the real mistakes. verification numbers quality python shadow-mode python standard library json source pools markdown briefs editor conversion tables">
+  <div class="card-top"><span class="cat">Tool</span><span class="status prototype">Prototype / trial</span></div>
+  <h3><a class="card-title" href="cases/brief-number-verification-script.html">Brief Number-Verification Script</a></h3>
+  <p>A deterministic pre-filter that extracts every number from a news brief and lists only those it cannot trace to that story&#x27;s saved source text.</p>
+  <div class="tags"><button class="htag" type="button" data-tag="verification" aria-pressed="false" aria-label="Filter by #verification">#verification</button><button class="htag" type="button" data-tag="numbers" aria-pressed="false" aria-label="Filter by #numbers">#numbers</button><button class="htag" type="button" data-tag="quality" aria-pressed="false" aria-label="Filter by #quality">#quality</button><button class="htag" type="button" data-tag="python" aria-pressed="false" aria-label="Filter by #python">#python</button></div>
+  <div class="card-foot"><a class="more" href="cases/brief-number-verification-script.html">Read case →</a></div>
+</article>
+<article class="card" data-category="tool" data-tags="second-brain|obsidian|notes|open-source|journaling" data-search="bb loop / second brain starter vault an open-source obsidian starter vault that combines para for action and zettelkasten for lasting notes, set up so a coding agent can help maintain it. people who want a personal second brain often face a blank vault and unclear folder rules, and all-in-one note apps can lock notes away from the user. second-brain obsidian notes open-source journaling obsidian markdown para zettelkasten cursor github template">
+  <div class="card-top"><span class="cat">Tool</span><span class="status verified">Verified in use</span></div>
+  <h3><a class="card-title" href="cases/bb-loop-second-brain-starter.html">BB Loop / Second Brain Starter Vault</a></h3>
+  <p>An open-source Obsidian starter vault that combines PARA for action and Zettelkasten for lasting notes, set up so a coding agent can help maintain it.</p>
+  <div class="tags"><button class="htag" type="button" data-tag="second-brain" aria-pressed="false" aria-label="Filter by #second-brain">#second-brain</button><button class="htag" type="button" data-tag="obsidian" aria-pressed="false" aria-label="Filter by #obsidian">#obsidian</button><button class="htag" type="button" data-tag="notes" aria-pressed="false" aria-label="Filter by #notes">#notes</button><button class="htag" type="button" data-tag="open-source" aria-pressed="false" aria-label="Filter by #open-source">#open-source</button></div>
+  <div class="card-foot"><a class="more" href="cases/bb-loop-second-brain-starter.html">Read case →</a></div>
+</article>
+<article class="card" data-category="tool" data-tags="finance|charts|python|data-quality|non-advisory" data-search="reference-lines financial chart workflow (non-advisory) a python and cache workflow that computes reference trend lines and a weekly channel for a stock or etf from daily price data, for reference only and not investment advice. recalculating chart reference lines by hand or by asking a language model to process full price histories is slow, inconsistent, and hard to check against other sources. finance charts python data-quality non-advisory python yfinance pandas local json cache unit tests">
+  <div class="card-top"><span class="cat">Tool</span><span class="status verified">Verified in use</span></div>
+  <h3><a class="card-title" href="cases/reference-lines-chart-workflow.html">Reference-Lines Financial Chart Workflow (non-advisory)</a></h3>
+  <p>A Python and cache workflow that computes reference trend lines and a weekly channel for a stock or ETF from daily price data, for reference only and not investment advice.</p>
+  <div class="tags"><button class="htag" type="button" data-tag="finance" aria-pressed="false" aria-label="Filter by #finance">#finance</button><button class="htag" type="button" data-tag="charts" aria-pressed="false" aria-label="Filter by #charts">#charts</button><button class="htag" type="button" data-tag="python" aria-pressed="false" aria-label="Filter by #python">#python</button><button class="htag" type="button" data-tag="data-quality" aria-pressed="false" aria-label="Filter by #data-quality">#data-quality</button></div>
+  <div class="card-foot"><a class="more" href="cases/reference-lines-chart-workflow.html">Read case →</a></div>
+</article>
+    </div>
+    <p class="empty" id="empty" hidden>No cases match these filters.</p>
+  </div>
+</section>
+
+<section id="principles" aria-labelledby="principles-h">
+  <div class="wrap">
+    <div class="section-head"><div><h2 id="principles-h">How cases are curated</h2></div></div>
+    <div class="principles">
+      <div><span class="n">01</span><h3>Real, used setups</h3><p>Each case comes from a workflow or tool that actually exists, and says whether it runs in daily use or is still a trial.</p></div>
+      <div><span class="n">02</span><h3>Limits are required</h3><p>A case without a written limitation is rejected at build time. Knowing where something breaks is part of the write-up.</p></div>
+      <div><span class="n">03</span><h3>Repeatable steps</h3><p>Each case lists the steps, the stack and what it would take to reproduce it, so you can adapt it to your own setup.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sponsor" aria-labelledby="sponsor-h">
+  <div class="wrap">
+    <aside class="sponsor" aria-label="Sponsor placement">
+      <div>
+        <span class="slot-label">Open Sponsor Slot · Example</span>
+        <h2 id="sponsor-h">Your tool, in front of builders shipping AI workflows</h2>
+        <p>This is a placeholder showing what a featured sponsor placement would look like. No sponsor is booked.</p>
+        <a class="btn btn-ghost" href="#newsletter" aria-disabled="true">Sponsor inquiry (opens at launch)</a>
+      </div>
+      <ul>
+        <li>One clearly labeled featured card on the index page</li>
+        <li>A short description and link, reviewed before publishing</li>
+        <li>Optional mention in one issue of the weekly notes</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section id="newsletter" aria-labelledby="nl-h">
+  <div class="wrap">
+    <div class="newsletter">
+      <div>
+        <span class="slot-label">Prototype signup</span>
+        <h2 id="nl-h">Weekly BB Studio notes</h2>
+        <p>One tested AI workflow and one real failure mode, every week.</p>
+      </div>
+      <div>
+        <form class="nl-form" id="nl-form" novalidate>
+          <label for="nl-email" hidden>Email address</label>
+          <input id="nl-email" type="email" placeholder="you@example.com" autocomplete="off" required>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+        <p class="nl-msg" id="nl-msg" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<noscript><p class="wrap">Filters need JavaScript; all cases are listed above.</p></noscript>
+<script>
+
+(function(){
+  var q=document.getElementById('q'), cards=[].slice.call(document.querySelectorAll('.card')),
+      tabs=[].slice.call(document.querySelectorAll('.tab')), tags=[].slice.call(document.querySelectorAll('.tagbar .tag')),
+      count=document.getElementById('count'), empty=document.getElementById('empty');
+  var state={cat:'all',tag:null,q:''};
+  function apply(){
+    var n=0;
+    cards.forEach(function(c){
+      var okCat=state.cat==='all'||c.dataset.category===state.cat;
+      var okTag=!state.tag||c.dataset.tags.split('|').indexOf(state.tag)>-1;
+      var okQ=!state.q||c.dataset.search.indexOf(state.q)>-1;
+      var show=okCat&&okTag&&okQ; c.hidden=!show; if(show)n++;
+    });
+    count.textContent=n+(n===1?' case':' cases')+' shown';
+    empty.hidden=n!==0;
+  }
+  q.addEventListener('input',function(){state.q=q.value.trim().toLowerCase();apply();});
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    state.cat=t.dataset.cat; tabs.forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false');}); apply();});});
+  var cardTags=[].slice.call(document.querySelectorAll('.card .htag[data-tag]')),
+      activeBox=document.getElementById('active-filter'), activeTag=document.getElementById('active-tag'), clearBtn=document.getElementById('clear-tag');
+  function setTag(v){
+    state.tag=(state.tag===v)?null:v;
+    tags.concat(cardTags).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.tag===state.tag?'true':'false');});
+    if(activeBox){activeBox.hidden=!state.tag; if(state.tag) activeTag.textContent='#'+state.tag;}
+    apply();
+  }
+  tags.concat(cardTags).forEach(function(t){t.addEventListener('click',function(ev){ev.preventDefault(); setTag(t.dataset.tag);});});
+  if(clearBtn){clearBtn.addEventListener('click',function(){ if(state.tag) setTag(state.tag); });}
+  var urlTag=new URLSearchParams(location.search).get('tag');
+  if(urlTag && tags.some(function(x){return x.dataset.tag===urlTag;})) setTag(urlTag); else apply();
+  var f=document.getElementById('nl-form');
+  if(f){f.addEventListener('submit',function(ev){ev.preventDefault();
+    var inp=document.getElementById('nl-email'), msg=document.getElementById('nl-msg');
+    if(!inp.value||!inp.checkValidity()){msg.textContent='Please enter a valid email address.';inp.focus();return;}
+    msg.textContent='Preview only: nothing was sent or stored. Signups open once the site is published.';
+    inp.value='';});}
+})();
+
+</script>
+<footer>
+  <div class="wrap">
+    <div>BB Studio · Local static prototype for review. Not published.</div>
+    <div><a href="rss.xml">RSS feed</a> · <a href="sitemap.xml">Sitemap</a></div>
+  </div>
+</footer>
+</body>
+</html>

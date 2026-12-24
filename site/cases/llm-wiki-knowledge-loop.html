@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Wiki Knowledge Loop — BB Studio</title>
+<meta name="description" content="A markdown wiki that an assistant keeps compiled and current between raw sources and the user, maintained by weekly ingest and lint runs.">
+<link rel="canonical" href="https://bb-studio.pages.dev/cases/llm-wiki-knowledge-loop.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BB Studio">
+<meta property="og:title" content="LLM Wiki Knowledge Loop — BB Studio">
+<meta property="og:description" content="A markdown wiki that an assistant keeps compiled and current between raw sources and the user, maintained by weekly ingest and lint runs.">
+<meta property="og:url" content="https://bb-studio.pages.dev/cases/llm-wiki-knowledge-loop.html">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="BB Studio" href="../rss.xml">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "LLM Wiki Knowledge Loop",
+  "description": "A markdown wiki that an assistant keeps compiled and current between raw sources and the user, maintained by weekly ingest and lint runs.",
+  "dateModified": "2026-12-24",
+  "url": "https://bb-studio.pages.dev/cases/llm-wiki-knowledge-loop.html",
+  "keywords": "knowledge-base, markdown, wiki, maintenance, lint",
+  "articleSection": "Workflow",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "BB Studio",
+    "url": "https://bb-studio.pages.dev/"
+  }
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="dot" aria-hidden="true"></span>BB Studio</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#cases">Cases</a>
+      <a href="../index.html#sponsor">Sponsor</a>
+      <a class="keep" href="../index.html#newsletter">Newsletter</a>
+      <a class="keep proto" href="../rss.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="detail">
+  <div class="wrap">
+    <a class="back" href="../index.html#cases">← All cases</a>
+    <div class="meta"><span class="cat">Workflow</span><span class="status verified">Verified in use</span></div>
+    <h1>LLM Wiki Knowledge Loop</h1>
+    <p class="lead">A markdown wiki that an assistant keeps compiled and current between raw sources and the user, maintained by weekly ingest and lint runs.</p>
+    
+  </div>
+</article>
+<div class="wrap detail-grid">
+  <div>
+    <section class="block"><h2>The problem</h2><p>Retrieval that re-fetches fragments on every question loses decisions made earlier. Without a fixed write routine, a personal knowledge base can go months without updates.</p></section>
+    <section class="block"><h2>How it works</h2><ol class="steps"><li>Three layers: raw sources that are never modified, a wiki written by the assistant, and a schema that records the maintenance rules.</li><li>Ingest: read a source, update the affected pages, then update the index and the log.</li><li>Query: start from the index, drill into pages, and save good answers back.</li><li>Lint: look for contradictions, stale pages, orphan pages and missing pages.</li><li>A weekly scheduled run writes lasting decisions only when there is something new, then lints.</li><li>Daily brief text is kept out so the wiki stays focused on durable decisions.</li><li>If nothing new was written and nothing needs a decision, the run stays quiet.</li></ol></section>
+    <section class="block"><h2>Reproducibility</h2><p>Create raw/, wiki/ and a SCHEMA file, adopt the ingest, query and lint operations, and schedule a periodic maintenance pass that writes only durable decisions.</p></section>
+    <section class="block limit"><h2>Known limitation</h2><p>Quality depends on the assistant writing accurate summaries with sources; it is not an automatic guarantee. Earlier, the wiki went about two months without updates because writes happened only on request. It does not commit to version control or sync with other note vaults on its own.</p></section>
+  </div>
+  <aside class="aside" aria-label="Case facts">
+    <dl>
+      <div><dt>Type</dt><dd>Workflow</dd></div>
+      <div><dt>Status</dt><dd>Verified in use</dd></div>
+      <div><dt>Stack</dt><dd><div class="stack"><span class="chip">Markdown files</span><span class="chip">Index and log pages</span><span class="chip">Schema conventions</span><span class="chip">Weekly scheduled agent run</span><span class="chip">Lint checks</span></div></dd></div>
+      <div><dt>Tags</dt><dd><div class="stack"><span class="chip">knowledge-base</span><span class="chip">markdown</span><span class="chip">wiki</span><span class="chip">maintenance</span><span class="chip">lint</span></div></dd></div>
+      <div><dt>Source</dt><dd>Not public yet</dd></div>
+      <div><dt>Updated</dt><dd><time datetime="2026-12-24">2026-12-24</time></dd></div>
+    </dl>
+  </aside>
+</div>
+<section class="related" aria-labelledby="rel-h"><div class="wrap"><div class="section-head"><h2 id="rel-h">Related cases</h2></div><div class="grid"><article class="card" data-category="workflow" data-tags="multi-agent|handoff|async|human-in-the-loop|charter" data-search="three-agent async handoff charter three different ai assistants work on shared task sheets asynchronously, claim work freely, and only hand back to a human after every agent has signed off. when several ai assistants from different products collaborate on the same task, work gets duplicated, hand-offs depend on fixed turns, and it is unclear who has already contributed or when a task is really ready for a human decision. multi-agent handoff async human-in-the-loop charter google docs task sheets google sheets task board shared team charter document three general-purpose ai assistants scheduled daily inspection">
+  <div class="card-top"><span class="cat">Workflow</span><span class="status verified">Verified in use</span></div>
+  <h3><a class="card-title" href="../cases/three-agent-async-handoff-charter.html">Three-Agent Async Handoff Charter</a></h3>
+  <p>Three different AI assistants work on shared task sheets asynchronously, claim work freely, and only hand back to a human after every agent has signed off.</p>
+  <div class="tags"><a class="htag" href="../index.html?tag=multi-agent#cases" aria-label="See cases tagged #multi-agent">#multi-agent</a><a class="htag" href="../index.html?tag=handoff#cases" aria-label="See cases tagged #handoff">#handoff</a><a class="htag" href="../index.html?tag=async#cases" aria-label="See cases tagged #async">#async</a><a class="htag" href="../index.html?tag=human-in-the-loop#cases" aria-label="See cases tagged #human-in-the-loop">#human-in-the-loop</a></div>
+  <div class="card-foot"><a class="more" href="../cases/three-agent-async-handoff-charter.html">Read case →</a></div>
+</article>
+<article class="card" data-category="workflow" data-tags="newsroom|pipeline|multi-agent|scheduled|roles" data-search="automated newsroom pipeline: collector to budget gate to editor a daily morning brief produced by two specialist agents in a fixed order, with an orchestrator that dispatches, checks the token budget, and delivers the editor&#x27;s text unchanged. a single assistant that both gathers sources and writes the brief tends to drift in voice, skip source checks, and mix roles, which makes daily output inconsistent and hard to audit. newsroom pipeline multi-agent scheduled roles scheduled agent routines public rss feeds json source pools news collector agent news editor agent orchestrator agent token budget gate script">
+  <div class="card-top"><span class="cat">Workflow</span><span class="status verified">Verified in use</span></div>
+  <h3><a class="card-title" href="../cases/automated-newsroom-pipeline.html">Automated Newsroom Pipeline: Collector to Budget Gate to Editor</a></h3>
+  <p>A daily morning brief produced by two specialist agents in a fixed order, with an orchestrator that dispatches, checks the token budget, and delivers the editor&#x27;s text unchanged.</p>
+  <div class="tags"><a class="htag" href="../index.html?tag=newsroom#cases" aria-label="See cases tagged #newsroom">#newsroom</a><a class="htag" href="../index.html?tag=pipeline#cases" aria-label="See cases tagged #pipeline">#pipeline</a><a class="htag" href="../index.html?tag=multi-agent#cases" aria-label="See cases tagged #multi-agent">#multi-agent</a><a class="htag" href="../index.html?tag=scheduled#cases" aria-label="See cases tagged #scheduled">#scheduled</a></div>
+  <div class="card-foot"><a class="more" href="../cases/automated-newsroom-pipeline.html">Read case →</a></div>
+</article></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>BB Studio · Local static prototype for review. Not published.</div>
+    <div><a href="../rss.xml">RSS feed</a> · <a href="../sitemap.xml">Sitemap</a></div>
+  </div>
+</footer>
+</body>
+</html>

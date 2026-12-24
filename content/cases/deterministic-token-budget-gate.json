@@ -1,0 +1,23 @@
+{
+  "id": "case-005",
+  "slug": "deterministic-token-budget-gate",
+  "title": "Deterministic Token Budget Gate CLI",
+  "category": "tool",
+  "one_liner": "A small non-LLM Python command that estimates the token cost of a task before it is dispatched to another agent and records real usage afterward.",
+  "problem": "Dispatching work to downstream agents without any cost check makes token use unpredictable, and asking a language model to estimate cost adds cost of its own.",
+  "how_it_works": [
+    "The gate command reads the exact task input that would be sent downstream.",
+    "It counts input tokens with a tokenizer and estimates output tokens from the historical average for that task type.",
+    "If the estimate is below the per-task threshold, it returns APPROVED with a max output cap set above the estimate by a safety factor.",
+    "If the estimate is at or above the threshold, it returns OPTIMIZATION_NEEDED so the prompt is compressed once, never in a loop.",
+    "It adds the estimate to a session ledger and raises an alert when the session total crosses its threshold; the alert only notifies and never blocks.",
+    "After the task, a post command writes back real output tokens and updates the rolling average for that task type."
+  ],
+  "tools_stack": ["Python standard library", "tiktoken tokenizer", "JSON config, ledger and history files", "Command-line interface"],
+  "reproducibility": "The logic is plain Python: count tokens, compare with thresholds, return a JSON decision, and log estimates and actuals. Thresholds live in a config file.",
+  "limitation": "It returns a decision only; it cannot forcibly stop an agent that is already running. Output size is estimated from history, so it can be off for unusual tasks. Its estimates are separate from the provider's plan-usage meter and do not show actual plan usage. If the tokenizer is unavailable it falls back to a character-based approximation.",
+  "verification_status": "verified",
+  "source_url": null,
+  "tags": ["tokens", "budget", "cli", "python", "cost-control"],
+  "updated_at": "2026-12-24"
+}

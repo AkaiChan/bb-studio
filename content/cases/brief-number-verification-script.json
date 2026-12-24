@@ -1,0 +1,24 @@
+{
+  "id": "case-006",
+  "slug": "brief-number-verification-script",
+  "title": "Brief Number-Verification Script",
+  "category": "tool",
+  "one_liner": "A deterministic pre-filter that extracts every number from a news brief and lists only those it cannot trace to that story's saved source text.",
+  "problem": "Manual checks missed numbers that were mistranslated or not backed by a saved source sentence, while naive literal matching flagged every legitimate unit conversion and buried the real mistakes.",
+  "how_it_works": [
+    "Reads the day's brief, source pool, saved evidence files and the editor's conversion table.",
+    "Splits the brief into paragraphs and finds the source article linked in each paragraph.",
+    "Extracts numeric tokens, including thousands separators, percentages, currency amounts and version numbers.",
+    "Checks each number only against that article's text in the pool and evidence, using digit boundaries so 50 does not match 150.",
+    "Drops unmatched numbers that the editor's conversion table explains.",
+    "Classifies what remains, for example numbers from a source type the checker did not compare, and keeps still-unmatched numbers visible.",
+    "Prints a short list for human review instead of silently dropping anything."
+  ],
+  "tools_stack": ["Python standard library", "JSON source pools", "Markdown briefs", "Editor conversion tables"],
+  "reproducibility": "The approach works for any draft-plus-sources setup: extract numbers, match them per cited source with boundaries, subtract documented conversions, and show the rest to a person.",
+  "limitation": "It is a shadow trial and does not change formal publishing. It is a literal pre-filter, not a semantic check of units, definitions or timing, and a literal match does not prove the number is used correctly. Paragraphs that cite sources outside the compared set still need a human look.",
+  "verification_status": "prototype",
+  "source_url": null,
+  "tags": ["verification", "numbers", "quality", "python", "shadow-mode"],
+  "updated_at": "2026-12-24"
+}
