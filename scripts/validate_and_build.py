@@ -426,7 +426,7 @@ def render_index(cases: list[dict], base: str) -> str:
     n_t = sum(c["category"] == "tool" for c in cases)
     all_tags = sorted({t for c in cases for t in c["tags"]})
     tag_buttons = "".join(f'<button class="tag" type="button" data-tag="{e(t)}" aria-pressed="false">#{e(t)}</button>' for t in all_tags)
-    cards = "\n".join(render_card(c) for c in cases)
+    cards = "\n".join(render_card(c) for c in sorted(cases, key=lambda x: (x["updated_at"], x["id"]), reverse=True))
     body = f"""<main>
 <section class="hero">
   <div class="wrap">
