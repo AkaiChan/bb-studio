@@ -1,0 +1,33 @@
+{
+  "id": "case-012",
+  "slug": "claude-widgets-weather-widget",
+  "title": "Claude Widgets: Build a Custom Pixel-Art Weather Widget for Your Phone",
+  "category": "tool",
+  "one_liner": "Three-step workflow using Claude Code or the Claude mobile app to build a layered 24x24 pixel-art weather widget powered by Open-Meteo and place it on your phone Home Screen.",
+  "problem": "Standard phone weather widgets offer limited customization, and asking an AI to regenerate a full illustration for every weather condition produces inconsistent character styles. Building a personal widget traditionally required learning mobile frameworks, widget APIs, and asset design just to get a simple umbrella check on the Home Screen.",
+  "how_it_works": [
+    "Use either the Claude mobile app chat (pasting three prompts in sequence) or Claude Code with a phone widget skill (such as iphone-widget-builder for iPhone) and the Claude Artifacts connector so the saved Artifact syncs to your phone.",
+    "Step 1 (Set specs first): Define a 24x24 pixel grid (one color per cell) and a fixed palette—charcoal, cloud white, blush pink, plus one accessory color per weather—so Claude draws the base body once, mirrors the hands and feet, and places the face on top programmatically rather than using AI raster image generation.",
+    "Step 2 (Composable layers): Build eight weather states on the same base body by swapping only three layers—accessory, face, and pose (for example, sunny adds a sun, squinty smile, and raised hands; rainy adds an umbrella and raindrops; clear nights switch to a sleeping state).",
+    "Step 3 (Connect live forecast): Pull free weather forecast data from Open-Meteo using approximate location (~1 km range) and apply a clear umbrella rule: if it is raining now or any of the next 12 hours has at least a 40% chance of rain, the figure holds an umbrella and displays 'Take an umbrella.'",
+    "Scale information density by widget size: Small and Lock Screen show the verdict and temperature; Medium adds location and rain start time; Large adds a 12-hour rain bar chart.",
+    "Deploy to the phone Home Screen: on iPhone/iPad (iOS/iPadOS 26.4+), open the Claude app once, long-press the Home Screen, add the Claude Widgets card, and pick your saved weather Artifact; on Android (Android 12+ with WebView 140+), tap 'Add to home screen' from the chat widget card or add the Claude widget manually."
+  ],
+  "tools_stack": [
+    "Claude App (Claude Widgets beta, requires Pro, Max, or Ultra plan)",
+    "Claude Code (optional alternative, with iphone-widget-builder skill and Claude Artifacts connector)",
+    "Open-Meteo (free weather forecast API)",
+    "iOS/iPadOS 26.4+ or Android 12+ (with Android System WebView 140+)"
+  ],
+  "reproducibility": "Public 5:58 YouTube walkthrough (https://youtu.be/0AP4s2ymNfg) detailing the three-step method (grid spec, composable layers, Open-Meteo forecast logic) and official Claude Widgets setup links (https://claude.com/blog/make-widgets). The creator also links an external PDF with the exact three prompts; you can reproduce the pattern directly in Claude App or Claude Code with your own character and city.",
+  "limitation": "Claude Widgets is a beta feature restricted to paid Claude Pro, Max, or Ultra plans (not available on Free, Team, or Enterprise tiers) and requires iOS/iPadOS 26.4+ or Android 12+ with Android System WebView 140+. Android widgets currently cannot read device GPS location automatically, so you must specify your city in the prompt. If building via Claude Code, the widget will not appear on your phone unless both the widget skill and the Claude Artifacts connector are configured. This is a lightweight personal Artifact workflow rather than a standalone App Store app, and the exact prompt templates from the video are hosted in a separate creator PDF.",
+  "verification_status": "prototype",
+  "source_url": "https://youtu.be/0AP4s2ymNfg",
+  "tags": [
+    "claude-code",
+    "widgets",
+    "mobile-tools",
+    "workflow"
+  ],
+  "updated_at": "2026-12-25"
+}
