@@ -237,6 +237,7 @@ h2{font-size:28px;letter-spacing:-.02em;margin:0 0 6px;font-weight:650}
 .nl-form input{flex:1;min-width:0;font:inherit;font-size:15px;padding:12px 14px;border-radius:10px;border:1px solid #334155;background:#1E293B;color:#fff}
 .nl-form input::placeholder{color:#94A3B8}
 .nl-msg{font-size:14px;color:#CBD5E1;margin-top:12px;min-height:22px}
+.newsletter .nl-trust{font-size:13px;color:#94A3B8;margin:10px 0 0}
 .principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .principles h3{font-size:17px;margin:0 0 6px}
 .principles p{margin:0;color:var(--muted);font-size:15px}
@@ -384,7 +385,6 @@ def page(title: str, desc: str, canonical: str, body: str, jsonld: dict, depth: 
     <a class="brand" href="{p}index.html"><span class="dot" aria-hidden="true"></span>{e(SITE_NAME)}</a>
     <nav class="nav" aria-label="Main">
       <a href="{p}index.html#cases">Cases</a>
-      <a href="{p}index.html#sponsor">Sponsor</a>
       <a class="keep" href="{p}index.html#newsletter">Newsletter</a>
       <a class="keep proto" href="{p}rss.xml">RSS</a>
     </nav>
@@ -435,7 +435,7 @@ def render_index(cases: list[dict], base: str) -> str:
     <p class="lead">A curated index for builders who ship with AI agents: how multi-agent work is handed off, checked and maintained, plus the small scripts and templates that keep it honest.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#cases">Browse the cases</a>
-      <a class="btn btn-ghost" href="#newsletter">Get weekly field notes</a>
+      <a class="btn btn-ghost" href="#newsletter">Join field notes list</a>
     </div>
     <p class="hero-meta"><span><b>{len(cases)}</b> curated cases</span><span><b>{n_w}</b> workflows</span><span><b>{n_t}</b> tools</span><span>Every case lists <b>a known limitation</b></span></p>
   </div>
@@ -494,9 +494,9 @@ def render_index(cases: list[dict], base: str) -> str:
   <div class="wrap">
     <div class="newsletter">
       <div>
-        <span class="slot-label">Weekly Newsletter</span>
-        <h2 id="nl-h">Weekly BB Studio notes</h2>
-        <p>One tested AI workflow and one real failure mode, every week.</p>
+        <span class="slot-label">Field Notes · Early List</span>
+        <h2 id="nl-h">BB Studio field notes</h2>
+        <p>Tested AI workflows and real failure modes. Join the early list — we'll email when regular dispatches start.</p>
       </div>
       <div>
         <form class="nl-form" id="nl-form" novalidate>
@@ -505,6 +505,7 @@ def render_index(cases: list[dict], base: str) -> str:
           <input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
           <button class="btn btn-primary" type="submit">Subscribe</button>
         </form>
+        <p class="nl-trust">No spam, never shared, unsubscribe anytime.</p>
         <p class="nl-msg" id="nl-msg" aria-live="polite"></p>
       </div>
     </div>
