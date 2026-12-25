@@ -1,0 +1,34 @@
+{
+  "id": "case-011",
+  "slug": "software-factory-manager-review-gates",
+  "title": "From End-of-Line PR Review to Software Factory Manager",
+  "category": "workflow",
+  "one_liner": "Move human judgment ahead of AI coding: align the plan before agents start, send low-risk changes through a checked green lane, hold schema, API and architecture changes for a person, and turn repeated review comments into lint or CI checks.",
+  "problem": "When coding agents can open pull requests faster than a person can read them, reviewing every diff line by line at the end makes the reviewer the bottleneck. Uber's engineering deck says about 15% of all pull requests now come from its Minion agent, and that a median pull request takes twice as long to land. The useful shift is not to stop reading code, but to decide earlier and write that judgment into gates.",
+  "how_it_works": [
+    "Before agents start, align four layers, from coarse to fine: the product goal, the system architecture, the program design (types, names and call relationships), and a vertical slice that carries one small change through the system. Dex Horthy's AI Engineer talk describes this order and says about 30 minutes of pre-planning and alignment can save hours of review.",
+    "Review the plan more closely than the finished diff. After the slice and the files it may touch are agreed, the later review checks whether the pull request followed that plan and stayed inside the agreed scope, and reads the core logic in depth.",
+    "Split pull requests by risk. Uber describes a green lane, still rolling out, where a low-risk change with every check green can be stamped and sent to the merge queue, while a high-risk change or an open finding stays on a human path. Changes to a database schema, a public API or shared architecture wait for a person. Warp's factory docs show gates that pause for approval, including when a change adds or alters a database migration or breaks a public API.",
+    "Cap work waiting for review. The source video describes Factory keeping about two pull requests waiting for review, then topping up from drafts, so agent output does not pile up on the review desk. Factory's Workstreams docs describe an orchestrator, worker agents and a shared folder for plans and notes, but do not state that limit.",
+    "When the same review comment shows up a second time, write it into a lint rule, a CI check or a review checklist. Uber's deck shows review history mined into conventions, including a linter rule, so the factory keeps the judgment instead of asking a person to repeat it.",
+    "Do not treat full lights-out as the default. StrongDM's software factory states that code must not be written by humans and must not be reviewed by humans, and checks scenarios stored outside the codebase, with behavioral clones of outside services, at thousands of scenarios per hour. People still design those scenarios and the checks."
+  ],
+  "tools_stack": [
+    "Jim AI Notebook video on software factories and the engineer as factory manager",
+    "A short pre-work note: goal, vertical slice, files to touch, and done condition",
+    "Pull request review split into a low-risk green lane and a human gate",
+    "Lint rules, CI checks or a review checklist",
+    "Optional factory config, such as Warp's MIT-licensed Open Factory Spec (factory.yaml and approval gates)"
+  ],
+  "reproducibility": "Reproducible with an ordinary repository and pull requests: write a short pre-work note before an agent starts, agree the vertical slice and the files it may change, classify the change as low-risk or human-gated, keep about two pull requests waiting for review, and copy any review comment that repeats into a lint rule or CI check. No specific vendor factory is required.",
+  "limitation": "This is a public workflow pattern, not a measured result from one team. Fully lights-out work can still fail later: Dex Horthy describes a lights-off experiment that broke down, and says coding models are rewarded for passing short tasks, about 15-minute benchmark problems, while the cost of bad architecture shows up months later. The source video puts that maintainability wall at about 3 to 6 months. Writing the pre-work note, choosing gates and turning comments into checks still takes human time up front. A green lane is only as safe as the checks and risk rules behind it, and a passing test does not show that the design will stay maintainable.",
+  "verification_status": "prototype",
+  "source_url": "https://www.youtube.com/watch?v=SBO5VsoPNE4",
+  "tags": [
+    "software-factory",
+    "code-review",
+    "ai-agents",
+    "quality-gates"
+  ],
+  "updated_at": "2026-12-25"
+}
