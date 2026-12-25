@@ -289,8 +289,9 @@ footer a{color:var(--muted)}
  .tabs{width:100%;justify-content:space-between}
  .tab{flex:1;padding:7px 10px}
  .hero-actions .btn{width:100%}
- .tagbar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+ .tagbar{flex-wrap:wrap;overflow-x:visible;gap:8px}
  .tagbar .lbl,.tagbar .tag-more{flex:none}
+ .tagbar .tag,.tagbar .tag-more{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px}
 }
 """
 
