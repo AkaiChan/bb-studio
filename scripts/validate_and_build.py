@@ -188,7 +188,7 @@ h2{font-size:28px;letter-spacing:-.02em;margin:0 0 6px;font-weight:650}
 .tab{font:inherit;font-size:14px;border:0;background:transparent;color:var(--muted);padding:7px 16px;border-radius:999px;cursor:pointer}
 .tab[aria-selected="true"]{background:var(--accent);color:#fff;font-weight:600}
 .tagbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;align-items:center}
-.tagbar .tag{white-space:nowrap}
+.tagbar .tag,.tagbar .tag-more{white-space:nowrap}
 .tagbar .lbl{font-size:13px;color:var(--faint);margin-right:4px}
 .tag{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:4px 12px;cursor:pointer}
 .tag:hover{border-color:#CBD5E1;color:var(--ink)}
@@ -290,14 +290,15 @@ footer a{color:var(--muted)}
  .tab{flex:1;padding:7px 10px}
  .hero-actions .btn{width:100%}
  .tagbar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
- .tagbar .lbl{flex:none}
+ .tagbar .lbl,.tagbar .tag-more{flex:none}
 }
 """
 
 JS = """
 (function(){
   var q=document.getElementById('q'), cards=[].slice.call(document.querySelectorAll('.card')),
-      tabs=[].slice.call(document.querySelectorAll('.tab')), tags=[].slice.call(document.querySelectorAll('.tagbar .tag')),
+      tabs=[].slice.call(document.querySelectorAll('.tab')), tags=[].slice.call(document.querySelectorAll('.tagbar .tag[data-tag]')),
+      extraTags=[].slice.call(document.querySelectorAll('.tagbar .tag-extra')), moreBtn=document.getElementById('tag-more'),
       count=document.getElementById('count'), empty=document.getElementById('empty');
   var state={cat:'all',tag:null,q:''};
   function apply(){
@@ -316,10 +317,22 @@ JS = """
     state.cat=t.dataset.cat; tabs.forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false');}); apply();});});
   var cardTags=[].slice.call(document.querySelectorAll('.card .htag[data-tag]')),
       activeBox=document.getElementById('active-filter'), activeTag=document.getElementById('active-tag'), clearBtn=document.getElementById('clear-tag');
+  function setMore(open){
+    extraTags.forEach(function(x){x.hidden=!open;});
+    if(moreBtn){
+      moreBtn.setAttribute('aria-expanded',open?'true':'false');
+      moreBtn.textContent=open?'Less tags':'More tags (+'+extraTags.length+')';
+    }
+  }
+  if(moreBtn){moreBtn.addEventListener('click',function(){setMore(moreBtn.getAttribute('aria-expanded')!=='true');});}
   function setTag(v){
     state.tag=(state.tag===v)?null:v;
     tags.concat(cardTags).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.tag===state.tag?'true':'false');});
     if(activeBox){activeBox.hidden=!state.tag; if(state.tag) activeTag.textContent='#'+state.tag;}
+    if(state.tag){
+      var hit=null; tags.forEach(function(x){if(x.dataset.tag===state.tag) hit=x;});
+      if(hit && hit.classList.contains('tag-extra')) setMore(true);
+    }
     apply();
   }
   tags.concat(cardTags).forEach(function(t){t.addEventListener('click',function(ev){ev.preventDefault(); setTag(t.dataset.tag);});});
@@ -424,8 +437,22 @@ def render_card(c: dict, prefix: str = "", filterable: bool = True) -> str:
 def render_index(cases: list[dict], base: str) -> str:
     n_w = sum(c["category"] == "workflow" for c in cases)
     n_t = sum(c["category"] == "tool" for c in cases)
-    all_tags = sorted({t for c in cases for t in c["tags"]})
-    tag_buttons = "".join(f'<button class="tag" type="button" data-tag="{e(t)}" aria-pressed="false">#{e(t)}</button>' for t in all_tags)
+    tag_freq: dict[str, int] = {}
+    for c in cases:
+        for t in c["tags"]:
+            tag_freq[t] = tag_freq.get(t, 0) + 1
+    all_tags = sorted(tag_freq, key=lambda t: (-tag_freq[t], t))
+    visible_n = 8
+    hidden_n = max(0, len(all_tags) - visible_n)
+    tag_parts = []
+    for i, t in enumerate(all_tags):
+        extra = i >= visible_n
+        cls = "tag tag-extra" if extra else "tag"
+        hid = " hidden" if extra else ""
+        tag_parts.append(f'<button class="{cls}" type="button" data-tag="{e(t)}" aria-pressed="false"{hid}>#{e(t)}</button>')
+    if hidden_n:
+        tag_parts.append(f'<button class="tag tag-more" type="button" id="tag-more" aria-expanded="false">More tags (+{hidden_n})</button>')
+    tag_buttons = "".join(tag_parts)
     cards = "\n".join(render_card(c) for c in sorted(cases, key=lambda x: (x["updated_at"], x["id"]), reverse=True))
     body = f"""<main>
 <section class="hero">
