@@ -393,7 +393,7 @@ def page(title: str, desc: str, canonical: str, body: str, jsonld: dict, depth: 
 {body}
 <footer>
   <div class="wrap">
-    <div>{e(SITE_NAME)} · Local static prototype for review. Not published.</div>
+    <div>{e(SITE_NAME)} · Curated AI workflows and small tools.</div>
     <div><a href="{p}rss.xml">RSS feed</a> · <a href="{p}sitemap.xml">Sitemap</a></div>
   </div>
 </footer>
@@ -479,7 +479,7 @@ def render_index(cases: list[dict], base: str) -> str:
         <span class="slot-label">Open Sponsor Slot · Example</span>
         <h2 id="sponsor-h">Your tool, in front of builders shipping AI workflows</h2>
         <p>This is a placeholder showing what a featured sponsor placement would look like. No sponsor is booked.</p>
-        <a class="btn btn-ghost" href="#newsletter" aria-disabled="true">Sponsor inquiry (opens at launch)</a>
+        <button class="btn btn-ghost" type="button" disabled>Sponsor slots not open yet</button>
       </div>
       <ul>
         <li>One clearly labeled featured card on the index page</li>
