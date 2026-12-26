@@ -1,0 +1,33 @@
+{
+  "id": "case-013",
+  "slug": "hermes-tailscale-pocket-jarvis",
+  "title": "Pocket Jarvis: Talk to a Local Hermes Agent from an M5Stack Stopwatch over Tailscale",
+  "category": "workflow",
+  "one_liner": "Use Claude Code to build firmware and a Hermes plugin for an M5Stack Stopwatch, then add a Tailscale option so the pocket device can reach a local Hermes agent from any Wi-Fi, not only the home network.",
+  "problem": "A local Hermes agent is useful at the desk, but a small device that talks to it only works on the same local Wi-Fi. Reaching that agent from somewhere else needs another path that does not depend on being on the home network.",
+  "how_it_works": [
+    "Start with an M5Stack Stopwatch, a small ESP32-S3 device with Wi-Fi, Bluetooth, a motion sensor and a round AMOLED screen. In the demo it was still running basic stopwatch firmware, and the creator bought it from DigiKey because stock was available locally (Spencer Ryan short, description and transcript: https://youtube.com/shorts/kC4Ojx1rPSw).",
+    "Ask Claude Code to build custom firmware and a Hermes plugin so a small on-screen pet can chat with the local Hermes agent over local Wi-Fi. The prompt quoted in the description is: \"Build a Hermes plugin and ESP32 firmware so I can chat with my Hermes agent from a little pet on my esp32's screen over local Wi-Fi. Keep it simple and walk me through it.\"",
+    "That first version only worked when the device and the Hermes computer were on the same local Wi-Fi. The creator then asked Claude Code to add Bluetooth LE as a backup that switches in when the pet cannot reach Hermes over Wi-Fi, and switches back to Wi-Fi when it is available again.",
+    "Add a Tailscale option, behind an on/off switch in the pet's settings, so the pet can reach Hermes from any Wi-Fi while the local Wi-Fi setup keeps working. The spoken demo says this lets the creator talk to the Hermes agent from anywhere there is Wi-Fi.",
+    "The creator says the Hermes agent switches between Qwen 3.8 27b for easier requests and GPT OSS 120b for more complex tasks, and that any model able to handle simple queries can be used. The firmware and plugin were produced with Claude Code prompts rather than published as a repository in the video description."
+  ],
+  "tools_stack": [
+    "Local Hermes agent",
+    "Claude Code, used to write the stopwatch firmware and the Hermes plugin",
+    "M5Stack Stopwatch (ESP32-S3, Wi-Fi, Bluetooth, round AMOLED)",
+    "Tailscale, as an optional path from any Wi-Fi",
+    "Bluetooth LE, as a backup when local Wi-Fi cannot reach Hermes"
+  ],
+  "reproducibility": "The public source is a 1:12 YouTube short by Spencer Ryan (https://youtube.com/shorts/kC4Ojx1rPSw) whose description quotes the three Claude Code prompts: local Wi-Fi firmware and Hermes plugin, Bluetooth LE fallback, and a Tailscale option behind a settings switch. No source repository, plugin flags or install steps are linked, so reproducing it means adapting those prompts to your own Hermes host and device.",
+  "limitation": "The Drive submission describes chatting with the local Hermes agent from a phone. The linked short does not show a phone client: the remote device is an M5Stack Stopwatch running custom firmware, with a pet on its screen. The video is a 1:12 demo and does not publish the plugin, firmware source, Tailscale setup steps or configuration flags. The host running Hermes still has to be on and reachable, and the Tailscale path is an option the creator turns on when away from that computer. Model names in the description are the creator's own setup, not a requirement.",
+  "verification_status": "prototype",
+  "source_url": "https://youtube.com/shorts/kC4Ojx1rPSw",
+  "tags": [
+    "hermes-agent",
+    "tailscale",
+    "local-ai",
+    "workflow"
+  ],
+  "updated_at": "2026-12-26"
+}
