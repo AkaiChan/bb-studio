@@ -1,0 +1,33 @@
+{
+  "id": "case-016",
+  "slug": "inferrax-rust-metal-llm-server",
+  "title": "Inferrax: Rust and Metal Local LLM Server with Agent CLI Launchers",
+  "category": "tool",
+  "one_liner": "Run MLX SafeTensors or pre-packed .rax LLM checkpoints on Apple Silicon with a native Rust and Metal server that exposes OpenAI and Anthropic endpoints and launches local coding-agent CLIs.",
+  "problem": "Serving large Mixture-of-Experts models locally on Apple Silicon often requires Python and MLX runtimes and can overflow 32–36 GiB Macs when loading every routed expert eagerly. Connecting local servers to coding-agent CLIs also usually means hand-editing per-tool environment variables and port settings.",
+  "how_it_works": [
+    "Build the single native binary on Apple Silicon macOS with cargo build --release --locked; it reads MLX SafeTensors, pre-packed .rax checkpoints, and Hugging Face repos directly without Python, an MLX runtime, or llama.cpp.",
+    "Keep memory bounded on large MoE models through read-only SafeTensors memory-mapping, route-only prefill that loads only active top_k experts on demand, and a hard-bounded SLRU GPU slab pool (controlled via --expert-cap or --expert-cache-mib) that avoids macOS swap.",
+    "Serve models over an OpenAI- and Anthropic-compatible HTTP/SSE API (/v1/chat/completions, /v1/responses, /v1/completions, /v1/messages) with streaming thinking and tool-call parsers, rolling prefix caching, and a live terminal telemetry HUD (inferrax serve).",
+    "Launch coding-agent CLIs directly against the local server with inferrax launch <harness> (supporting claude, codex, hermes, opencode, and xerxes), which picks an ephemeral port, merges each CLI's config non-destructively, forwards arguments, and shuts down cleanly on exit.",
+    "Optionally pre-pack models into 256-byte-aligned .rax checkpoints with SHA-256 checksums (inferrax pack / inspect --verify) and pull or push checkpoints directly through the built-in pure-Rust Hugging Face Hub client."
+  ],
+  "tools_stack": [
+    "Rust (Cargo release build)",
+    "Apple Silicon macOS (Metal 4.1 NAX with Metal 4.0 and Metal 3.2 fallback paths)",
+    "MLX SafeTensors and .rax pre-packed checkpoints",
+    "OpenAI and Anthropic HTTP/SSE API endpoints",
+    "Optional coding-agent CLIs (claude, codex, hermes, opencode, xerxes)"
+  ],
+  "reproducibility": "Open-source MIT-licensed repository at https://github.com/erfanzar/inferrex with build, serve, pack, and agent-launcher CLI commands in the README, plus benchmark methodology and reproduction scripts in https://github.com/erfanzar/inferrex/blob/main/BENCHMARKS.md and Show HN discussion at https://news.ycombinator.com/item?id=51022963.",
+  "limitation": "Apple Silicon macOS only and inference-only; no Linux, Windows, or CUDA support. Primary development and published benchmarks were run on Apple M5 Max/Pro (macOS 27.3, Metal 4.1), and the README notes that M1–M4 hardware coverage via Metal 3.2/4.0 fallback paths is still being hardened. Supported architectures are currently limited to specific model families (Inkling-2, Mistral Large 5, Qwen4 MoE, and Qwen3.5/Qwen3-Next) rather than arbitrary GGUF checkpoints. Tighter expert memory caps trade decode throughput for lower RAM usage, and this case summarizes the public repository without independent local macOS benchmarking.",
+  "verification_status": "prototype",
+  "source_url": "https://github.com/erfanzar/inferrex",
+  "tags": [
+    "local-ai",
+    "cli",
+    "rust",
+    "open-source"
+  ],
+  "updated_at": "2026-12-26"
+}
