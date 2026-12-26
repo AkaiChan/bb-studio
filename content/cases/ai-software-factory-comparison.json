@@ -1,0 +1,33 @@
+{
+  "id": "case-014",
+  "slug": "ai-software-factory-comparison",
+  "title": "3 Views on AI Software Factories: Uber vs. Cole Medin vs. Lauren Tan",
+  "category": "workflow",
+  "one_liner": "Compare how Uber, Cole Medin and Lauren Tan define, check and scale AI software factories, so the level of autonomy can match how well the work can be verified.",
+  "problem": "\"AI software factory\" is used for very different setups, from a large company's agent pipeline to a solo builder's batch of tickets, and some engineers treat the phrase itself as vague. Without comparing concrete accounts, it is hard to tell which checks, review habits and cost controls belong at which scale.",
+  "how_it_works": [
+    "Uber (Adam Huda and Ty Smith, PortCon, 25 Nov 2026): the talk says Uber has 5,000 engineers and that 15% of Uber's pull requests each month now go through Minion. Growth has a cost: review queues are more than doubled, and merges in the largest repos went from minutes to hours (https://www.youtube.com/watch?v=EBh4TtQi7Qs).",
+    "Uber describes the SDLC as nested feedback loops that stream back to the agent: in-session checks and autofix through a policy system the transcript calls \"you validate\", a read-only reviewer moved onto Pydantic, a green lane for risk-based approval, and a merge queue that separates a floating main from a verified main. Engineers have spend tiers and need manager approval to move up; Minion has a separate budget. AI champions are embedded because Uber has over 600 teams. The factory files issues it hits and has Minion triage them, review rules are tested by an adversary model, and an internal benchmark called Uber bench, mined from real pull requests, is used for model selection.",
+    "Cole Medin (16 Nov 2026) names five types: dark factory, fleet factory, PR factory, release factory and self-improving factory. He warns that a dark factory ships straight to production, and that people will not communicate intent perfectly 100% of the time. He recommends bundling somewhere between 10 and 20 tickets into a work order, reviewing in batch on a staging environment, using a fresh agent per step, and never letting the builder grade its own work. Production signals can come from Langfuse, PostHog or Sentry. He says the PR factory fits work that must be very reliable or teams just getting started, and he recommends the release factory as the balance that can be adjusted (https://www.youtube.com/watch?v=r5iPi8RL7A8).",
+    "Lauren Tan, in a conversation with Matt Palmer (11 Dec 2026), treats \"software factory\" as an ambiguous term and says a factory is about automation. The advice in the talk is not to automate a bad loop: otherwise you may have to review like a thousand pull requests that are all crap. Checks move into types, lints and tests, including fuzzing and UI property-based testing with a library called Bombadil. Unused rules and skills can already use about 10% of the context window. For early product work she says to mute the word factory; she also describes shipping when something is 85% done, and the \"buy hards\" trap of trying to catch up in one burst (https://www.youtube.com/watch?v=7_kbBlaCQ9k).",
+    "For a solo builder or small team, the shared practical points that the sources support are: get a loop working before attaching a trigger, put repeatable checks in scripts or CI rather than only in prose, review a batch on staging instead of every item in isolation, and keep higher-risk changes on a human path. The \"about 85%\" line in Lauren Tan's talk is about when her own created work is ready to share, not a measured quality gate for code."
+  ],
+  "tools_stack": [
+    "Uber PortCon talk by Adam Huda and Ty Smith (https://www.youtube.com/watch?v=EBh4TtQi7Qs)",
+    "Cole Medin, 5 Types of AI Software Factories Clearly Explained (https://www.youtube.com/watch?v=r5iPi8RL7A8)",
+    "Matt Palmer and Lauren Tan, software factories conversation (https://www.youtube.com/watch?v=7_kbBlaCQ9k)",
+    "Optional production signals named by Cole Medin: Langfuse, PostHog or Sentry",
+    "Checks named in the talks: lint, CI, fuzzing, and Bombadil for UI property-based testing"
+  ],
+  "reproducibility": "This is a comparison of three public talks, not a tool to install. Watch or read the three linked videos and map each claim to the speaker: Uber for scale and review load, Cole Medin for the five factory types and batch review, Lauren Tan for not automating a bad loop and moving checks into code. Cole Medin also links an open-source project, https://github.com/coleam00/ai-software-factory, in the video description.",
+  "limitation": "These are talks and a livestream, not a controlled comparison or a result from our own use. Uber's figures describe Uber's own engineering organization. Several submission labels are compressed: the transcript says a system called \"you validate\" rather than spelling UValidate; \"600+\" is over 600 teams with AI champions, not 600 champions; and Lauren Tan's 85% remark is about sharing her own created work when it is 85% done. The three speakers are not answering the same question, so \"best stage to use\" in the submission is an editorial grouping, not a ranking any one speaker published. This case is related to, but not the same as, the existing software-factory review-gates case, which uses a different source video.",
+  "verification_status": "prototype",
+  "source_url": "https://www.youtube.com/watch?v=EBh4TtQi7Qs",
+  "tags": [
+    "software-factory",
+    "ai-agents",
+    "code-review",
+    "verification"
+  ],
+  "updated_at": "2026-12-26"
+}
