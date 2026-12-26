@@ -1,0 +1,36 @@
+{
+  "id": "case-015",
+  "slug": "esp32-c3-pocket-ai-assistant",
+  "title": "Minimalist Pocket AI Assistant with ESP32-C3 and a Hand-Soldered Brass Frame",
+  "category": "tool",
+  "one_liner": "Build a tiny voice assistant from an ESP32-C3, a 0.96-inch OLED, microphone, amplifier and a salvaged phone speaker, held in a handmade 1.5 mm brass-tube frame and configured through Xiaozhi.",
+  "problem": "A pocket AI voice device still needs a processor, screen, microphone, speaker, battery and wiring in a very small space. The build shown by HVT Lab uses the brass frame itself as part of the structure and as the shared ground, instead of a bulky enclosure and a separate ground harness.",
+  "how_it_works": [
+    "Sketch the device, then bend 1.5 mm brass tubing around the outline to form the outer frame. Glue the 0.96-inch OLED to the frame and solder the remaining brass rods to complete it (HVT Lab video transcript: https://www.youtube.com/watch?v=ymB7BdAZhbk).",
+    "Wire an audio amplifier module, the ESP32-C3, a microphone module and a speaker salvaged from a phone. The video says the wiring uses 1 mm brass wire; the project page materials list says copper wire (1 mm) (https://www.huyvector.org/robots-kinetic/pocket-ai-assistant).",
+    "Connect the ground connections directly to the brass frame, so the frame is the shared ground. Power comes from a 14250 lithium-ion battery and a small switch; charging uses a battery charging module. Because grounds already meet at the frame, the charging connection described in the video only needs the positive wire from the battery.",
+    "Flash the firmware, join the Wi-Fi network created by the device, and connect it to your own Wi-Fi. Then open Xiaozhi to choose the language and customize the assistant's personality and background (https://xiaozhi.me). The project page links firmware files and an online flasher at https://web.esphome.io/.",
+    "In the demo the assistant answers questions, tells jokes, plays music, checks the weather, and turns on lights, including an aquarium light and a studio light. The video description lists optional smart-home control with ESPHome-compatible devices."
+  ],
+  "tools_stack": [
+    "ESP32-C3",
+    "0.96-inch OLED display",
+    "Microphone module and audio amplifier module",
+    "Speaker salvaged from a phone",
+    "1.5 mm brass tubing and 1 mm wire",
+    "14250 lithium-ion battery, switch and charging module",
+    "Xiaozhi for language, personality and background",
+    "Soldering tools listed on the project page"
+  ],
+  "reproducibility": "Public build video by HVT Lab (https://www.youtube.com/watch?v=ymB7BdAZhbk) plus the materials, diagram and firmware page (https://www.huyvector.org/robots-kinetic/pocket-ai-assistant). Configure the assistant on Xiaozhi (https://xiaozhi.me). Firmware downloads on the project page are hosted as Google Drive files, so they are not repeated here.",
+  "limitation": "This is a handmade open frame, not a sealed product, and it needs soldering and bending of 1.5 mm brass tubing. Voice features depend on Wi-Fi and the Xiaozhi cloud service rather than on-device AI. The video calls the 1 mm wire brass, while the materials list calls it copper wire, so the wire metal is not consistent across the two sources. Firmware files are linked from the project page but were not downloaded or flashed for this case. No price is stated in the sources checked.",
+  "verification_status": "prototype",
+  "source_url": "https://www.youtube.com/watch?v=ymB7BdAZhbk",
+  "tags": [
+    "esp32",
+    "hardware",
+    "ai-assistant",
+    "diy"
+  ],
+  "updated_at": "2026-12-26"
+}
