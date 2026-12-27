@@ -1,0 +1,33 @@
+{
+  "id": "case-017",
+  "slug": "nvidia-simready-3d-game-props",
+  "title": "NVIDIA SimReady 3D: Chinese-Language Prop Search to Game-Ready glTF Kits",
+  "category": "tool",
+  "one_liner": "A Claude Code skill and standalone Python CLI that finds props in NVIDIA's free SimReady asset library using Chinese keywords, then decimates, atlases, and optionally KTX2-compresses them into one game-ready glTF kit with colliders and attribution text.",
+  "problem": "Free simulation-grade 3D assets are too heavy to drop straight into a web or indie game: source props often carry tens to hundreds of thousands of faces and enough textures to fill GPU memory. The SimReady library is also indexed only by English file names, which makes searching in other languages slow, and CC BY 4.0 reuse requires attribution and a modification notice that is easy to forget.",
+  "how_it_works": [
+    "Install the Python dependencies (numpy, opencv-python-headless, scipy, usd-core, xatlas, meshoptimizer) and run python scripts/sr.py check; the repo can be cloned into ~/.claude/skills/ for Claude Code or used on its own without Claude.",
+    "Search the library with sr.py find (for example 木頭 椅子), which splits English asset names, maps them through a bundled Chinese dictionary, ranks the head noun above modifiers, supports style filters such as retro or industrial, and says plainly when no matching prop exists.",
+    "Preview candidates as a contact sheet of official thumbnails with sr.py show, then write a one-line-per-prop list with optional face budget, atlas cell size, and shell options.",
+    "Build the kit with sr.py kit <name> 2048 <list>, which decimates each prop, merges textures into one atlas so the set renders in a single draw call, writes colliders to kit.json, and prints the face-count and texture-memory savings.",
+    "Optionally run sr.py gpu for a KTX2 (KHR_texture_basisu) copy, load the kit in three.js with web/props.js for placement and collision sliding, and print the required CC BY 4.0 attribution with sr.py credit."
+  ],
+  "tools_stack": [
+    "Python CLI (scripts/sr.py) with numpy, OpenCV, SciPy, usd-core, xatlas, and meshoptimizer",
+    "NVIDIA SimReady Assets on Hugging Face (CC BY 4.0)",
+    "Node.js 18+ for optional KTX2 texture compression",
+    "three.js loader and collider helper (web/props.js)",
+    "Optional Claude Code skill packaging (SKILL.md)"
+  ],
+  "reproducibility": "Open-source MIT-licensed repository at https://github.com/typeu910722-gife/nvidia-simready-3d with install steps, a quick-start command list, and a full workflow in SKILL.md; sr.py demo builds a 203-prop street-corner stall from 19 assets for self-checking. The README reports that the same 19 props went from 1,265,604 faces, 62 textures, and 1,915 MB of uncompressed texture memory to 9,144 faces, 3 textures, and 64 MB, and to 16 MB after KTX2 compression as measured in a browser. Asset source: https://huggingface.co/datasets/nvidia/simready-assets.",
+  "limitation": "The author reports testing only on Linux with Python 3.13, Node.js 22, and three.js 0.170 in Chrome; Windows and macOS are not fully tested, and the KTX2 kit has only been tried in three.js (Blender cannot read it, and Unity needs extra KTX support). The library has no characters, animals, or whole buildings, only about a quarter of assets carry style labels, and thin or sparse props such as leafy plants or wire mesh decimate poorly. Every published project must show CC BY 4.0 attribution with a modification notice, and props with real brand logos should be avoided. The project is not an official NVIDIA release, and this case summarizes the public repository without running it locally.",
+  "verification_status": "prototype",
+  "source_url": "https://github.com/typeu910722-gife/nvidia-simready-3d",
+  "tags": [
+    "game-dev",
+    "3d-assets",
+    "claude-code",
+    "open-source"
+  ],
+  "updated_at": "2026-12-27"
+}
