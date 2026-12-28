@@ -1,0 +1,33 @@
+{
+  "id": "case-018",
+  "slug": "freefall-voice-screen-agent",
+  "title": "Freefall: An Open-Source Voice and Screen Agent That Dry-Runs Before It Clicks",
+  "category": "tool",
+  "one_liner": "An MIT-licensed menu-bar agent for macOS (Windows and Linux in preview) that streams your screen and voice to a model you choose, plans one command per line, and passes every action through a safety gate before it touches the mouse or keyboard.",
+  "problem": "Screen agents that act on your desktop are hard to trust: they send screen contents to a hosted model, can click or type things you cannot undo, and are often locked to one vendor. Trying one usually means granting broad permissions before you have seen what it would actually do.",
+  "how_it_works": [
+    "Install v0.3.x from the GitHub Releases page or the one-line installer, which checks the download against the release's SHA256SUMS before installing; every release also ships an SPDX SBOM and build provenance attestations.",
+    "In onboarding, run the built-in 'See it work first' dry run (no model, no key, no permission), pick a model with a vendor:model string (OpenAI, Anthropic, Gemini, OpenRouter, Ollama, LM Studio, vLLM, or any OpenAI-compatible server) or the offline Demo model, and accept a disclosure that states what is sent and to which provider.",
+    "Hold the talk shortcut (Control+Space by default) or type a request; a fast decision model answers quick questions while the planner model writes one command per line, and each line goes through a safety gate (rules, risk, confirmation) before the executor acts.",
+    "Choose a mode: Dry-run shows where it would act and clicks nothing, Background acts inside an app while your pointer stays put, Drive uses the real mouse and keyboard as a separate opt-in, and Guide only explains and points. Pressing Esc twice stops everything.",
+    "Optionally expose it to other agents with freefall mcp (stdio, or HTTP bound to 127.0.0.1 with a bearer token), giving tools such as freefall_observe, freefall_run_task, freefall_act, and freefall_stop to Claude Code, Codex, or Cursor."
+  ],
+  "tools_stack": [
+    "Native macOS menu-bar app (Swift/SwiftUI) with a Python brain",
+    "Any planner model via thin HTTP adapters: OpenAI, Anthropic, Gemini, OpenRouter, or local Ollama / LM Studio / vLLM",
+    "Separate fast decision model plus a rule-based safety gate",
+    "MCP server over stdio or local HTTP",
+    "Windows MSI and Linux AppImage previews"
+  ],
+  "reproducibility": "Open-source MIT-licensed repository at https://github.com/walidboulanouar/freefall with a Mac quickstart, a from-source build (make app, needs the Command Line Tools and Python 3.11+), and release v0.3.2 published on 2026-12-26 with macOS, Windows, and Linux assets plus SHA256SUMS. The README's test table shows a 100-case macOS suite passing 100 of 100 only when run offline with a scripted agent instead of a model; the live-model row for that suite is marked 'not measured yet'.",
+  "limitation": "While it runs, the default whole-screen mode sends every window on the active display, accessibility text of the target app, and push-to-talk audio to the hosted providers you pick; only a local model keeps everything on the machine, and Private mode limits frames to one app. The Mac app is ad-hoc signed without an Apple Developer ID or notarization, so the first DMG open needs an Open Anyway step, the Windows MSI and Linux AppImage are unsigned previews, and Intel Macs are not supported. Live-model task success on the 100-case suite has not been published yet, and password-manager blackout does not cover browser extension popups or Linux Wayland. This case summarizes the public repository and README without running it locally.",
+  "verification_status": "prototype",
+  "source_url": "https://github.com/walidboulanouar/freefall",
+  "tags": [
+    "computer-use",
+    "voice-agent",
+    "mcp",
+    "open-source"
+  ],
+  "updated_at": "2026-12-28"
+}
