@@ -1,0 +1,33 @@
+{
+  "id": "case-019",
+  "slug": "opentick-rattle-self-hosted-charting",
+  "title": "OpenTick: A Self-Hosted Charting and Paper-Trading Terminal in One Native Binary",
+  "category": "tool",
+  "one_liner": "An MIT-licensed, TradingView-style charting terminal written in Anthropic's Rattle language: the README reports a ~130 KB embedded UI, about 8 MB of RAM for four markets, no runtime dependencies, and paper trading only.",
+  "problem": "Hosted charting platforms usually mean an account, API keys, and your drawings and settings living on someone else's server. Self-hosted alternatives often pull in a web framework, a database, and a long dependency tree, which makes them heavy to run and hard to audit.",
+  "how_it_works": [
+    "Open the live demo on GitHub Pages first: it runs web/engine.js, a JavaScript port of the Rattle crates, entirely in the browser tab, with real BTC, ETH, SOL, and XRP prices from Binance's free public market data (no API key) and a fallback to simulated prices if Binance is unreachable; a badge always shows which data you are seeing.",
+    "For the native version, bootstrap the Rattle compiler once on x86-64 Linux, then run bazel run //crates/server:opentick, which builds the server, checks the proofs, and serves the UI at http://127.0.0.1:8080.",
+    "Use the terminal: 8 timeframes, 8 indicators (SMA, EMA, Bollinger Bands, VWAP, RSI, MACD, Stochastic, ATR), 11 drawing tools, line-cross price alerts, bar replay, a 14-level depth-of-market ladder, and a $100,000 paper account with fixed-point balances.",
+    "Script it through the local HTTP API (candles, depth, account, orders, alerts, replay) plus a Server-Sent Events stream; every POST must carry an X-OpenTick header, and setting OPENTICK_TOKEN is required to share it safely beyond localhost.",
+    "Ship it as one static executable with no libc, or as a FROM scratch Docker image that contains only the binary."
+  ],
+  "tools_stack": [
+    "Rattle (Anthropic) with AnTT-checked contracts on the core domain types",
+    "Bazel / Bazelisk build",
+    "Single embedded HTML + canvas UI",
+    "HTTP/1.1 JSON API with Server-Sent Events",
+    "Browser engine port (web/engine.js) for the GitHub Pages demo"
+  ],
+  "reproducibility": "Open-source MIT-licensed repository at https://github.com/RitOnchain/opentick with a browser demo at https://ritonchain.github.io/opentick/ and native build steps in the README. We cloned commit 5ca2a77 and ran node web/engine.test.mjs on Node 24, which passed 16 of 16 browser-engine tests (local backend, request checks, a fake-Binance live backend, and the remote backend). We did not build the native Rattle binary or run its conformance tests.",
+  "limitation": "The native build runs only on x86-64 Linux with AVX2, and bootstrapping the Rattle compiler is a one-time step the README puts at 4 to 6 hours and 32 GiB of RAM (16 GiB for later builds). The native binary only serves a built-in simulated data generator; real exchange data needs you to implement the MarketDataProvider trait yourself, and only the browser demo shows real Binance prices. Trading is paper-only, the watchlist is fixed to four crypto pairs, the speed comparison with Rust is the author's single-machine claim, and Rattle itself is a new language with no package manager. This case is not investment advice, and the native binary was not run for this write-up. Rattle is an Anthropic research preview that is not maintained, has not been security audited, and has known holes; its README asks users not to use it for production.",
+  "verification_status": "prototype",
+  "source_url": "https://github.com/RitOnchain/opentick",
+  "tags": [
+    "self-hosted",
+    "open-source",
+    "paper-trading",
+    "rattle"
+  ],
+  "updated_at": "2026-12-29"
+}
