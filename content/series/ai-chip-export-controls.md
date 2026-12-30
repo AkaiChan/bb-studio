@@ -4,12 +4,12 @@ slug: ai-chip-export-controls
 order: 2
 summary: "The question running through this story is simple to state and hard to answer: can the United States stop advanced AI chips from reaching China, whether by direct sale, through third countries, or by remote access to computing power abroad?"
 updated: 2026-12-30
-series: "From the morning briefs"
+series: "Series"
 part: "Part 2"
 ---
 # US AI-chip export controls on China, and the smuggling problem
 
-*Compiled from B2 morning briefs, 2026-09-21 to 2026-12-30.*
+*Compiled from BBC News reporting and community discussion on Reddit and PTT, 21 September to 30 December 2026.*
 
 *Not investment advice.*
 

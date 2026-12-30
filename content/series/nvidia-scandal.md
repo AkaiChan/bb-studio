@@ -4,12 +4,12 @@ slug: nvidia-scandal
 order: 1
 summary: "By late December, Jensen Huang was back in charge of Nvidia, but the questions that pushed him out in November had not gone away."
 updated: 2026-12-30
-series: "From the morning briefs"
+series: "Series"
 part: "Part 1"
 ---
 # The Nvidia and Jensen Huang scandal: how it unfolded
 
-*Compiled from B2 morning briefs, 2026-09-21 to 2026-12-30.*
+*Compiled from BBC News reporting, 21 September to 30 December 2026.*
 
 *Not investment advice.*
 

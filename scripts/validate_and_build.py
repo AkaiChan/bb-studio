@@ -44,8 +44,8 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SERIES_REQUIRED = ["title", "slug", "order", "summary", "updated", "series"]
 SERIES_OPTIONAL = ["part"]
 SERIES_INTRO = (
-    "Long reads that follow stories that kept returning in our daily morning briefs, "
-    "compiled only from reports those briefs cited."
+    "Long reads that follow stories that kept returning in the news, "
+    "built only from the reports linked in each piece."
 )
 MD_LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 MD_H1_RE = re.compile(r"^# (.+)$")
@@ -456,7 +456,8 @@ footer a{color:var(--muted)}
 .series-item p{margin:0;color:var(--muted);font-size:17px;line-height:1.6}
 .series-article{padding:48px 0 96px}
 .series-article .measure{max-width:70ch}
-.series-article h1{font-size:40px;line-height:1.15;letter-spacing:-.03em;max-width:70ch;margin:18px 0 14px}
+.series-article h1{font-size:40px;line-height:1.15;letter-spacing:-.03em;max-width:70ch;margin:28px 0 14px}
+.series-article .series-kicker + h1{margin-top:0}
 .series-meta{font-size:14px;color:var(--faint);margin:0 0 36px}
 .article-body{max-width:70ch;font-size:18px;line-height:1.75;color:var(--ink)}
 .article-body p{margin:0 0 1.2em}
@@ -663,11 +664,9 @@ def render_index(cases: list[dict], base: str, series: list[dict] | None = None)
     if series:
         items = []
         for a in series:
-            kicker = e(a["series"])
-            if a.get("part"):
-                kicker += " · " + e(a["part"])
+            kicker = f'<p class="series-kicker">{e(a["part"])}</p>' if a.get("part") else ""
             items.append(
-                f'<li class="series-item"><p class="series-kicker">{kicker}</p>'
+                f'<li class="series-item">{kicker}'
                 f'<h2><a href="series/{e(a["slug"])}/">{e(a["title"])}</a></h2>'
                 f'<p>{e(a["summary"])}</p></li>'
             )
@@ -914,18 +913,17 @@ def render_markdown(body: str, skip_h1: bool = True) -> str:
     return "\n".join(html_parts)
 
 
-def _series_kicker(a: dict) -> str:
-    kicker = e(a["series"])
+def _series_kicker_html(a: dict) -> str:
     if a.get("part"):
-        kicker += " · " + e(a["part"])
-    return kicker
+        return f'<p class="series-kicker">{e(a["part"])}</p>'
+    return ""
 
 
 def render_series_index(series: list[dict], base: str) -> str:
     items = []
     for a in series:
         items.append(
-            f'<li class="series-item"><p class="series-kicker">{_series_kicker(a)}</p>'
+            f'<li class="series-item">{_series_kicker_html(a)}'
             f'<h2><a href="{e(a["slug"])}/">{e(a["title"])}</a></h2>'
             f'<p>{e(a["summary"])}</p></li>'
         )
@@ -970,8 +968,7 @@ def render_series_article(a: dict, base: str) -> str:
   <div class="wrap">
     <div class="measure">
       <a class="back" href="../">← Series</a>
-      <p class="series-kicker">{_series_kicker(a)}</p>
-      <h1>{e(a["title"])}</h1>
+      {_series_kicker_html(a) + chr(10) + "      " if a.get("part") else ""}<h1>{e(a["title"])}</h1>
       <p class="series-meta">Updated <time datetime="{e(a["updated"])}">{e(a["updated"])}</time></p>
       <div class="article-body">
 {article_html}
@@ -988,7 +985,7 @@ def render_series_article(a: dict, base: str) -> str:
         "description": a["summary"],
         "dateModified": a["updated"],
         "url": url,
-        "articleSection": a["series"],
+        "articleSection": "Series",
         "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": f"{base}/"},
     }
     return page(f"{a['title']} — {SITE_NAME}", a["summary"], url, body, jsonld, 2, "article")

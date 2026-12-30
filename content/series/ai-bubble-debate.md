@@ -2,17 +2,17 @@
 title: "The AI bubble debate: spending, valuations and whether the returns will come"
 slug: ai-bubble-debate
 order: 3
-summary: "For three months, the same question kept coming back in the morning briefs: is the money pouring into AI building something that will pay for itself, or a bubble?"
+summary: "For three months, the same question kept coming back in the news: is the money pouring into AI building something that will pay for itself, or a bubble?"
 updated: 2026-12-30
-series: "From the morning briefs"
+series: "Series"
 ---
 # The AI bubble debate: spending, valuations and whether the returns will come
 
-*Compiled from B2 morning briefs, 2026-09-21 to 2026-12-30.*
+*Compiled from BBC News reporting and community discussion on Reddit and PTT, 21 September to 30 December 2026.*
 
 *Not investment advice.*
 
-For three months, the same question kept coming back in the morning briefs: is the money pouring into AI building something that will pay for itself, or a bubble? The debate never settled into one answer. Warnings came from central bankers and analysts, while company results and order books were used by others to argue the boom was real. By late December, investor Michael Burry was saying the bubble had already been punctured, while the Taiwanese engineering firm 亞翔 was reporting record orders ([PTT](https://www.ptt.cc/bbs/Stock/M.1798550431.A.DAB.html); [PTT](https://www.ptt.cc/bbs/Stock/M.1798445553.A.03C.html)).
+For three months, the same question kept coming back in the news: is the money pouring into AI building something that will pay for itself, or a bubble? The debate never settled into one answer. Warnings came from central bankers and analysts, while company results and order books were used by others to argue the boom was real. By late December, investor Michael Burry was saying the bubble had already been punctured, while the Taiwanese engineering firm 亞翔 was reporting record orders ([PTT](https://www.ptt.cc/bbs/Stock/M.1798550431.A.DAB.html); [PTT](https://www.ptt.cc/bbs/Stock/M.1798445553.A.03C.html)).
 
 ## Late September to October: early doubts
 
