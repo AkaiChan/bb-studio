@@ -312,7 +312,10 @@ def load_series(series_dir: Path) -> tuple[list[dict], list[str]]:
             m = re.fullmatch(r"/series/([a-z0-9]+(?:-[a-z0-9]+)*)/?", href)
             if m and m.group(1) not in known:
                 errs.append(f"{where}: internal series link points at unknown slug '{m.group(1)}'")
-    articles.sort(key=lambda a: (int(a["order"]) if isinstance(a.get("order"), int) else 999, str(a.get("slug", ""))))
+    # Stable sorts: slug, then order ascending, then updated descending.
+    articles.sort(key=lambda a: str(a.get("slug", "")))
+    articles.sort(key=lambda a: int(a["order"]) if isinstance(a.get("order"), int) else 999)
+    articles.sort(key=lambda a: str(a.get("updated") or ""), reverse=True)
     return articles, errs
 
 
