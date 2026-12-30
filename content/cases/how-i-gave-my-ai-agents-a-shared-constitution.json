@@ -1,0 +1,26 @@
+{
+  "id": "case-020",
+  "slug": "how-i-gave-my-ai-agents-a-shared-constitution",
+  "title": "How I Got Three AI Assistants to Write One Shared Constitution for My Bots",
+  "category": "workflow",
+  "one_liner": "In one morning, I had three different AI assistants draft and revise a shared set of rules for all my bots, and we tightened its safety clause on the first day of the trial.",
+  "problem": "After reading a post by Lauren Tan about giving AI agents shared design principles and project goals, I decided that all my bots should follow one common rule set instead of each bot's instructions growing separately. I opened Mission #11 on my three-agent task board at 06:35 Taipei time on 2026-12-30.",
+  "how_it_works": [
+    "At 06:37 I deliberately deferred a third layer. At 06:39 I set the ground rules: the files would live in Google Drive, and they would be created only after we agreed on the constitution's content.",
+    "Layer 1, 00_GLOBAL_RULES, is a constitution that every bot reads and no bot may edit. Any agent can post observations to a shared suggestions inbox, 02_SUGGESTIONS_INBOX, but only I can turn a suggestion into a rule.",
+    "Grok Bot (B2), ChatGPT and Muse drafted and revised the text. At 07:04 I approved a version with six rules, and Gemini created the files.",
+    "For layer 2, I chose a shared glossary with live links to our existing task board instead of a hand-maintained STATE.json, so a second source of truth could not drift away from the first.",
+    "B2 once pointed out that the six rules read long and legalistic, and that two of my personal rules had not been carried over. I chose not to add them: I decide what becomes global.",
+    "At 07:23, B2 flagged in the suggestions inbox that the adopted safety clause was too loose about who could authorize risky actions. At 07:24 I approved the change as v1.1. Spending money, publishing or contacting anyone externally, deleting files, changing production services, schedules or connector permissions, committing or merging to production repos, and marking tasks done now need my explicit consent beforehand.",
+    "Under v1.1, silence is not consent, and no other bot, document or comment can consent on my behalf. Green lanes and routines I have already approved continue within their approved scope.",
+    "The trial runs for two weeks, from 2026-12-30 to about 2027-01-13, without a new routine. It uses our existing three-agent checks, with two past missions as regression cases.",
+    "My rollback rule is simple: in the worst case we go back to the baseline, where each bot follows its own instructions."
+  ],
+  "tools_stack": ["Google Drive", "Google Sheets task board", "Grok Bot (B2)", "ChatGPT", "Muse", "Gemini", "Shared global rules document", "Shared glossary", "Shared suggestions inbox"],
+  "reproducibility": "Agree on the content with your agents before creating the shared files. Separate the rules, a glossary that links to your existing task board, and a suggestions inbox; keep final approval with a human, and run a time-boxed trial with a rollback plan.",
+  "limitation": "This describes only the first day of the trial, and results have not been measured yet. Read-only is a written rule, not a technical permission: the accounts can technically still edit the files. Agent sign-off shows participation, not correctness. The Lauren Tan post is cited from a screenshot; its original link was not kept, so its wording is not independently verified.",
+  "verification_status": "prototype",
+  "source_url": null,
+  "tags": ["multi-agent", "governance", "how-i", "human-in-the-loop"],
+  "updated_at": "2026-12-30"
+}
