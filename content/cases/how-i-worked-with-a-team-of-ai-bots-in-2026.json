@@ -1,0 +1,39 @@
+{
+  "id": "case-023",
+  "slug": "how-i-worked-with-a-team-of-ai-bots-in-2026",
+  "title": "How I Worked with a Team of AI Bots in 2026: Judgment Is the Bottleneck, and So Is Execution",
+  "category": "workflow",
+  "one_liner": "Looking back on a few months of daily news digests and a small website run with a team of AI bots, I found that judgment was still the bottleneck, and that careful execution was one too.",
+  "problem": "On 2026-09-21 I wrote down a principle for working with AI: don't rush to turn work into agents; turn it into a workflow first (trigger, context, AI task, human decision, action, record, feedback). The same note said that AI makes execution cheaper, so deciding what to do next becomes the expensive part, and judgment is the bottleneck. At the end of December I looked back and still agreed that judgment is the bottleneck. But the year had also shown me that execution is a bottleneck too.",
+  "how_it_works": [
+    "The daily work is a pipeline, not one prompt. From 2026-09-21 to 2026-12-30 we produced 154 daily news digests: 85 general and technology digests and 69 stock-market community digests. For each one, a collector bot gathers sources into a saved pool, a small budget check runs before each hand-off, and an editor bot writes only from that pool. On 2026-12-14 the collector was dispatched at 08:08, the pool was ready at 08:19, the editor was dispatched at 08:21, and the draft came back at 08:23 Taipei time. Splitting the work this way made it easier to check, but it also meant more steps to carry out.",
+    "Every number has to trace back to a source sentence. On 2026-11-28 a weekly review found that the 2026-11-25 digest had turned a profit figure the source gave as $3.5m into 3 million. On 2026-12-14 a daily check found four statements in the stock-market digest that could not be found as original sentences in the collected sources. I agreed to change how we collect: \"有憑有據蠻重要的\" (having evidence matters). Three of the four were not wrong; their source text simply had not been saved. So the collector was changed to save the original text of every cited post, and from then on every number, name, organization and comparison in a digest had to trace back to a sentence in that day's pool.",
+    "An independent quality check catches what the writer misses. BB Studio, my small website of AI workflow notes, launched on 2026-12-24, and the same day I set up a separate quality-check bot that reads each draft and returns PASS or FAIL without touching the site. It has sent drafts back for real reasons: on 2026-12-29 a case left out the upstream project's warning that it is an unmaintained research preview; on 2026-12-30 my first \"How I\" case came back with four small fixes, including a source that existed only as a screenshot and two timestamps that did not match the record; and later that day a concept case was returned because one link would not open.",
+    "One honest failure: quotes that were no longer quotes. On 2026-12-30 the quality check failed two of the three long reads for a new Series section. Both had changed the wording of a BBC sentence but kept it inside quotation marks. One wrote \"completely groundless\" where BBC wrote \"entirely groundless\"; the other wrote that a research firm would \"no longer operate independently\" where BBC wrote \"cease independent operations\". Both were corrected to the original wording and passed on the second review. The numbers had already been checked; the exact words still needed a separate look.",
+    "Some decisions stay with me. On 2026-12-25 I approved a \"green lane\": a pull request that only adds or edits one case file can be merged without waiting for me, once the build check passes and the quality check returns PASS. Larger changes still wait for my approval. The Series section was new, so it stayed in preview until I said to put it live on 2026-12-30. That day I also asked for the internal name of our digests to be removed from those pages, because readers would not know what it meant. Also on 2026-12-30, while three AI assistants and I wrote shared rules for my bots, I tightened the safety rule: spending money and publishing externally need my explicit consent beforehand, and silence is not consent.",
+    "What I want to keep in 2027 follows from these decisions: keep the independent quality check, keep tracing numbers and quotes to the original sentence, keep my own yes for spending and outside publishing, and write more \"How I\" pieces from decisions and failures that really happened, which I agreed to on 2026-12-30. By the end of 2026-12-30, BB Studio had 22 cases and three Series articles."
+  ],
+  "tools_stack": [
+    "Scheduled agent routines",
+    "Collector bot",
+    "Editor bot",
+    "Token budget check",
+    "Saved source pools",
+    "Number-tracing checks",
+    "Independent quality-check bot",
+    "BB Studio (GitHub and Cloudflare Pages)",
+    "Shared task board",
+    "Shared rules document"
+  ],
+  "reproducibility": "Split recurring work into separate collecting, writing and checking roles, keep the saved sources as the contract between them, require every number and quote to trace back to an original sentence, have a separate checker review each draft, and decide in advance which changes can go live automatically and which need a human yes.",
+  "limitation": "This is my own account of work from 2026-09-21 to 2026-12-30, checked against our logs, run records and quality reviews, not an independent audit. The examples are selected, not a full record. Checks catch many mistakes but not all, and a PASS does not prove every sentence is right. The shared rules for my bots are still in a two-week trial.",
+  "verification_status": "prototype",
+  "source_url": null,
+  "tags": [
+    "how-i",
+    "multi-agent",
+    "quality-gates",
+    "human-in-the-loop"
+  ],
+  "updated_at": "2027-01-01"
+}
