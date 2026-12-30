@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Validate curated case JSON files and build the static directory site.
+"""Validate curated case JSON files and series markdown, then build the static site.
 
-Stdlib only. Fails closed: if any case file is invalid, nothing is written.
+Stdlib only. Fails closed: if any case or series file is invalid, nothing is written.
 
 Usage:
-  python3 scripts/validate_and_build.py                 # validate content/cases, build site/
+  python3 scripts/validate_and_build.py                 # validate content/, build site/
   python3 scripts/validate_and_build.py --check-only     # validate only
-  python3 scripts/validate_and_build.py --check-file F   # validate a single JSON file (no build)
+  python3 scripts/validate_and_build.py --check-file F   # validate a single JSON or series markdown file (no build)
   python3 scripts/validate_and_build.py --content-dir D --out-dir O
   python3 scripts/validate_and_build.py --base-url https://bb-studio-90j.pages.dev
 """
@@ -41,6 +41,16 @@ CATEGORIES = {"workflow", "tool"}
 STATUSES = {"verified", "prototype"}
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+SERIES_REQUIRED = ["title", "slug", "order", "summary", "updated", "series"]
+SERIES_OPTIONAL = ["part"]
+SERIES_INTRO = (
+    "Long reads that follow stories that kept returning in the news, "
+    "built only from the reports linked in each piece."
+)
+MD_LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
+MD_H1_RE = re.compile(r"^# (.+)$")
+MD_H2_RE = re.compile(r"^## (.+)$")
+MD_LI_RE = re.compile(r"^- (.+)$")
 
 # Public-safety scan: patterns that must never appear in published content.
 SENSITIVE_PATTERNS = [
@@ -141,6 +151,172 @@ def load_cases(content_dir: Path) -> tuple[list[dict], list[str]]:
                 errs.append(f"duplicate {key} '{v}' ({n} files)")
     cases.sort(key=lambda c: str(c.get("id", "")))
     return cases, errs
+
+
+def _unquote(v: str) -> str:
+    v = v.strip()
+    if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+        return v[1:-1]
+    return v
+
+
+def parse_series_markdown(text: str, where: str) -> tuple[dict | None, str, list[str]]:
+    errs: list[str] = []
+    if not text.startswith("---\n"):
+        return None, text, [f"{where}: missing YAML front matter"]
+    end = text.find("\n---\n", 4)
+    if end < 0:
+        return None, text, [f"{where}: unclosed YAML front matter"]
+    raw_fm = text[4:end]
+    body = text[end + 5 :]
+    data: dict = {}
+    for i, line in enumerate(raw_fm.splitlines(), start=2):
+        if not line.strip():
+            continue
+        if ":" not in line:
+            errs.append(f"{where}: front matter line {i} is not 'key: value'")
+            continue
+        key, val = line.split(":", 1)
+        key = key.strip()
+        if not key:
+            errs.append(f"{where}: front matter line {i} has an empty key")
+            continue
+        if key in data:
+            errs.append(f"{where}: duplicate front matter key '{key}'")
+            continue
+        data[key] = _unquote(val)
+    return data, body, errs
+
+
+def _is_internal_href(href: str) -> bool:
+    if href.startswith("/") and not href.startswith("//"):
+        return True
+    if href.startswith("./") or href.startswith("../"):
+        return True
+    return False
+
+
+def validate_series_links(body: str, where: str) -> list[str]:
+    errs: list[str] = []
+    for _label, href in MD_LINK_RE.findall(body):
+        href = href.strip()
+        if not href:
+            errs.append(f"{where}: empty link target")
+            continue
+        if href.startswith(("http://", "https://")):
+            p = urlparse(href)
+            if p.scheme not in ("http", "https") or not p.netloc:
+                errs.append(f"{where}: link is not a valid http(s) URL: {href!r}")
+            continue
+        if _is_internal_href(href):
+            if href.endswith(".md") or ".md#" in href or ".md?" in href:
+                errs.append(f"{where}: internal link still points at a markdown file: {href!r}")
+            continue
+        errs.append(f"{where}: link must be http(s) or internal: {href!r}")
+    leftover = re.findall(r"\(([^)]+\.md)\)", body)
+    for href in leftover:
+        if not any(href == h for _l, h in MD_LINK_RE.findall(body)):
+            errs.append(f"{where}: leftover markdown file reference {href!r}")
+    return errs
+
+
+def validate_series(data: dict | None, body: str, where: str) -> list[str]:
+    errs: list[str] = []
+    if data is None:
+        return [f"{where}: missing YAML front matter"]
+    allowed = set(SERIES_REQUIRED) | set(SERIES_OPTIONAL)
+    for key in SERIES_REQUIRED:
+        if key not in data:
+            errs.append(f"{where}: missing required field '{key}'")
+    for key in data:
+        if key not in allowed:
+            errs.append(f"{where}: unknown field '{key}'")
+    for key in ("title", "slug", "summary", "updated", "series"):
+        if key in data:
+            v = data[key]
+            if not isinstance(v, str) or not v.strip():
+                errs.append(f"{where}: '{key}' must be a non-empty string")
+    if "part" in data:
+        v = data["part"]
+        if not isinstance(v, str) or not v.strip():
+            errs.append(f"{where}: 'part' must be a non-empty string when present")
+    if "order" in data:
+        raw = str(data["order"]).strip()
+        if not re.fullmatch(r"[1-9]\d*", raw):
+            errs.append(f"{where}: 'order' must be a positive integer")
+        else:
+            data["order"] = int(raw)
+    if isinstance(data.get("slug"), str) and data["slug"] and not SLUG_RE.match(data["slug"]):
+        errs.append(f"{where}: 'slug' must be lowercase kebab-case")
+    if isinstance(data.get("updated"), str) and data["updated"]:
+        try:
+            datetime.strptime(data["updated"], "%Y-%m-%d")
+            if not DATE_RE.match(data["updated"]):
+                raise ValueError
+        except ValueError:
+            errs.append(f"{where}: 'updated' must be YYYY-MM-DD")
+    if not body.strip():
+        errs.append(f"{where}: article body is empty")
+    else:
+        first = next((ln for ln in body.splitlines() if ln.strip()), "")
+        m = MD_H1_RE.match(first)
+        if not m:
+            errs.append(f"{where}: body must start with a markdown h1 title")
+        elif isinstance(data.get("title"), str) and m.group(1).strip() != data["title"].strip():
+            errs.append(f"{where}: h1 title must match front matter title")
+        errs += validate_series_links(body, where)
+    return errs
+
+
+def load_series(series_dir: Path) -> tuple[list[dict], list[str]]:
+    errs: list[str] = []
+    articles: list[dict] = []
+    if not series_dir.is_dir():
+        return [], [f"{series_dir}: series directory not found"]
+    files = sorted(series_dir.glob("*.md"))
+    if not files:
+        return [], [f"{series_dir}: no *.md series files found"]
+    for f in files:
+        try:
+            text = f.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as e:
+            errs.append(f"{f.name}: cannot read file ({e})")
+            continue
+        data, body, parse_errs = parse_series_markdown(text, f.name)
+        errs += parse_errs
+        errs += validate_series(data, body, f.name)
+        if isinstance(data, dict):
+            if isinstance(data.get("slug"), str) and f.stem != data["slug"]:
+                errs.append(f"{f.name}: file name must match slug '{data['slug']}'")
+            article = dict(data)
+            article["body"] = body
+            article["source_name"] = f.name
+            articles.append(article)
+    for key in ("slug", "order"):
+        seen: dict[str, int] = {}
+        for a in articles:
+            v = a.get(key)
+            if v is None:
+                continue
+            token = str(v)
+            seen[token] = seen.get(token, 0) + 1
+        for v, n in seen.items():
+            if n > 1:
+                errs.append(f"duplicate series {key} '{v}' ({n} files)")
+    known = {a.get("slug") for a in articles if isinstance(a.get("slug"), str)}
+    for a in articles:
+        body = a.get("body") or ""
+        where = a.get("source_name", "series")
+        for _label, href in MD_LINK_RE.findall(body):
+            href = href.strip()
+            m = re.fullmatch(r"/series/([a-z0-9]+(?:-[a-z0-9]+)*)/?", href)
+            if m and m.group(1) not in known:
+                errs.append(f"{where}: internal series link points at unknown slug '{m.group(1)}'")
+    # Stable sorts: slug, then order ascending, then updated descending.
+    articles.sort(key=lambda a: str(a.get("slug", "")))
+    articles.sort(key=lambda a: int(a["order"]) if isinstance(a.get("order"), int) else 999)
+    articles.sort(key=lambda a: str(a.get("updated") or ""), reverse=True)
+    return articles, errs
 
 
 # ---------------------------------------------------------------- rendering
@@ -268,6 +444,34 @@ footer a{color:var(--muted)}
 .stack{display:flex;flex-wrap:wrap;gap:6px}
 .nonadvisory{display:inline-block;margin-top:18px;font-size:13px;font-weight:600;color:var(--accent-ink);border:1px solid #FED7AA;background:var(--accent-soft);border-radius:999px;padding:3px 12px}
 .related{padding-top:8px}
+/* series: quiet long-form reading */
+.series-hero{padding:72px 0 28px}
+.series-hero h1{font-size:44px;max-width:16ch}
+.series-hero .lead{max-width:62ch;margin-bottom:0}
+.series-index{padding:12px 0 88px}
+.series-list{list-style:none;margin:0;padding:0}
+.series-item{padding:32px 0;border-top:1px solid var(--line);max-width:70ch}
+.series-kicker{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+.series-article .series-kicker{margin-top:28px}
+.series-item h2{font-size:26px;line-height:1.25;margin:0 0 10px}
+.series-item h2 a{text-decoration:none;color:var(--ink)}
+.series-item h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.series-item p{margin:0;color:var(--muted);font-size:17px;line-height:1.6}
+.series-article{padding:48px 0 96px}
+.series-article .measure{max-width:70ch}
+.series-article h1{font-size:40px;line-height:1.15;letter-spacing:-.03em;max-width:70ch;margin:28px 0 14px}
+.series-article .series-kicker + h1{margin-top:0}
+.series-meta{font-size:14px;color:var(--faint);margin:0 0 36px}
+.article-body{max-width:70ch;font-size:18px;line-height:1.75;color:var(--ink)}
+.article-body p{margin:0 0 1.2em}
+.article-body h2{font-size:26px;line-height:1.28;letter-spacing:-.02em;margin:2.15em 0 .7em;font-weight:650;color:var(--ink)}
+.article-body em{font-style:italic;color:var(--muted)}
+.article-body a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.article-body a:hover{text-decoration-thickness:2px}
+.article-body ul{margin:0 0 1.2em;padding:0 0 0 1.2em}
+.article-body li{margin:0 0 .5em}
+.article-body li a{overflow-wrap:anywhere}
+.series-home-link{font-size:14px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:860px){
  .wrap{padding:0 20px}
  .hero{padding:56px 0 48px}
@@ -279,6 +483,8 @@ footer a{color:var(--muted)}
  .sponsor{padding:28px 24px}
  .aside{position:static}
  .detail h1{font-size:34px}
+ .series-hero h1,.series-article h1{font-size:32px}
+ .article-body{font-size:17px}
 }
 @media (max-width:480px){
  .nav a:not(.keep){display:none}
@@ -399,6 +605,7 @@ def page(title: str, desc: str, canonical: str, body: str, jsonld: dict, depth: 
     <a class="brand" href="{p}index.html"><span class="dot" aria-hidden="true"></span>{e(SITE_NAME)}</a>
     <nav class="nav" aria-label="Main">
       <a href="{p}index.html#cases">Cases</a>
+      <a class="keep" href="{p}series/">Series</a>
       <a class="keep" href="{p}index.html#newsletter">Newsletter</a>
       <a class="keep proto" href="{p}rss.xml">RSS</a>
     </nav>
@@ -435,7 +642,7 @@ def render_card(c: dict, prefix: str = "", filterable: bool = True) -> str:
 </article>"""
 
 
-def render_index(cases: list[dict], base: str) -> str:
+def render_index(cases: list[dict], base: str, series: list[dict] | None = None) -> str:
     n_w = sum(c["category"] == "workflow" for c in cases)
     n_t = sum(c["category"] == "tool" for c in cases)
     tag_freq: dict[str, int] = {}
@@ -455,6 +662,27 @@ def render_index(cases: list[dict], base: str) -> str:
         tag_parts.append(f'<button class="tag tag-more" type="button" id="tag-more" aria-expanded="false">More tags (+{hidden_n})</button>')
     tag_buttons = "".join(tag_parts)
     cards = "\n".join(render_card(c) for c in sorted(cases, key=lambda x: (x["updated_at"], x["id"]), reverse=True))
+    series = series or []
+    series_home = ""
+    if series:
+        items = []
+        for a in series:
+            kicker = f'<p class="series-kicker">{e(a["part"])}</p>' if a.get("part") else ""
+            items.append(
+                f'<li class="series-item">{kicker}'
+                f'<h2><a href="series/{e(a["slug"])}/">{e(a["title"])}</a></h2>'
+                f'<p>{e(a["summary"])}</p></li>'
+            )
+        series_home = f"""
+<section id="series" aria-labelledby="series-h">
+  <div class="wrap">
+    <div class="section-head"><div><h2 id="series-h">Series</h2><p>{e(SERIES_INTRO)}</p></div><a class="series-home-link" href="series/">All series →</a></div>
+    <ul class="series-list">
+{''.join(items)}
+    </ul>
+  </div>
+</section>
+"""
     body = f"""<main>
 <section class="hero">
   <div class="wrap">
@@ -488,7 +716,7 @@ def render_index(cases: list[dict], base: str) -> str:
     <p class="empty" id="empty" hidden>No cases match these filters.</p>
   </div>
 </section>
-
+{series_home}
 <section id="principles" aria-labelledby="principles-h">
   <div class="wrap">
     <div class="section-head"><div><h2 id="principles-h">How cases are curated</h2></div></div>
@@ -620,10 +848,162 @@ def render_detail(c: dict, cases: list[dict], base: str) -> str:
     return page(f"{c['title']} — {SITE_NAME}", c["one_liner"], url, body, jsonld, 1, "article")
 
 
-def render_sitemap(cases: list[dict], base: str) -> str:
-    latest = max(c["updated_at"] for c in cases)
+def _render_italics_escaped(text: str) -> str:
+    out: list[str] = []
+    pos = 0
+    for m in re.finditer(r"\*([^*]+)\*", text):
+        out.append(e(text[pos:m.start()]))
+        out.append(f"<em>{e(m.group(1))}</em>")
+        pos = m.end()
+    out.append(e(text[pos:]))
+    return "".join(out)
+
+
+def render_inline(text: str) -> str:
+    parts: list[str] = []
+    pos = 0
+    for m in MD_LINK_RE.finditer(text):
+        parts.append(_render_italics_escaped(text[pos:m.start()]))
+        label, href = m.group(1), m.group(2).strip()
+        extra = ' rel="noopener"' if href.startswith(("http://", "https://")) else ""
+        parts.append(f'<a href="{e(href)}"{extra}>{_render_italics_escaped(label)}</a>')
+        pos = m.end()
+    parts.append(_render_italics_escaped(text[pos:]))
+    return "".join(parts)
+
+
+def render_markdown(body: str, skip_h1: bool = True) -> str:
+    html_parts: list[str] = []
+    para: list[str] = []
+    items: list[str] = []
+    skipped_h1 = False
+
+    def flush_para() -> None:
+        nonlocal para
+        if para:
+            html_parts.append("<p>" + render_inline(" ".join(para)) + "</p>")
+            para = []
+
+    def flush_list() -> None:
+        nonlocal items
+        if items:
+            html_parts.append("<ul>" + "".join(f"<li>{render_inline(x)}</li>" for x in items) + "</ul>")
+            items = []
+
+    for line in body.splitlines():
+        if not line.strip():
+            flush_para()
+            flush_list()
+            continue
+        if skip_h1 and not skipped_h1 and MD_H1_RE.match(line):
+            skipped_h1 = True
+            continue
+        h2 = MD_H2_RE.match(line)
+        if h2:
+            flush_para()
+            flush_list()
+            html_parts.append(f"<h2>{render_inline(h2.group(1))}</h2>")
+            continue
+        li = MD_LI_RE.match(line)
+        if li:
+            flush_para()
+            items.append(li.group(1))
+            continue
+        flush_list()
+        para.append(line.strip())
+    flush_para()
+    flush_list()
+    return "\n".join(html_parts)
+
+
+def _series_kicker_html(a: dict) -> str:
+    if a.get("part"):
+        return f'<p class="series-kicker">{e(a["part"])}</p>'
+    return ""
+
+
+def render_series_index(series: list[dict], base: str) -> str:
+    items = []
+    for a in series:
+        items.append(
+            f'<li class="series-item">{_series_kicker_html(a)}'
+            f'<h2><a href="{e(a["slug"])}/">{e(a["title"])}</a></h2>'
+            f'<p>{e(a["summary"])}</p></li>'
+        )
+    body = f"""<main>
+<section class="series-hero">
+  <div class="wrap">
+    <p class="eyebrow">Series</p>
+    <h1>Series</h1>
+    <p class="lead">{e(SERIES_INTRO)}</p>
+  </div>
+</section>
+<section class="series-index">
+  <div class="wrap">
+    <ul class="series-list">
+{''.join(items)}
+    </ul>
+  </div>
+</section>
+</main>"""
+    jsonld = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Series — " + SITE_NAME,
+        "description": SERIES_INTRO,
+        "url": f"{base}/series/",
+        "mainEntity": {
+            "@type": "ItemList",
+            "numberOfItems": len(series),
+            "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": a["title"], "url": f"{base}/series/{a['slug']}/"}
+                for i, a in enumerate(series)
+            ],
+        },
+    }
+    return page(f"Series — {SITE_NAME}", SERIES_INTRO, f"{base}/series/", body, jsonld, 1)
+
+
+def render_series_article(a: dict, base: str) -> str:
+    article_html = render_markdown(a["body"], skip_h1=True)
+    body = f"""<main>
+<article class="series-article">
+  <div class="wrap">
+    <div class="measure">
+      <a class="back" href="../">← Series</a>
+      {_series_kicker_html(a) + chr(10) + "      " if a.get("part") else ""}<h1>{e(a["title"])}</h1>
+      <p class="series-meta">Updated <time datetime="{e(a["updated"])}">{e(a["updated"])}</time></p>
+      <div class="article-body">
+{article_html}
+      </div>
+    </div>
+  </div>
+</article>
+</main>"""
+    url = f"{base}/series/{a['slug']}/"
+    jsonld = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": a["title"],
+        "description": a["summary"],
+        "dateModified": a["updated"],
+        "url": url,
+        "articleSection": "Series",
+        "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": f"{base}/"},
+    }
+    return page(f"{a['title']} — {SITE_NAME}", a["summary"], url, body, jsonld, 2, "article")
+
+
+def render_sitemap(cases: list[dict], base: str, series: list[dict] | None = None) -> str:
+    series = series or []
+    dates = [c["updated_at"] for c in cases] + [a["updated"] for a in series]
+    latest = max(dates)
     urls = [f"  <url><loc>{e(base)}/</loc><lastmod>{latest}</lastmod></url>"]
     urls += [f"  <url><loc>{e(base)}/cases/{e(c['slug'])}.html</loc><lastmod>{e(c['updated_at'])}</lastmod></url>" for c in cases]
+    if series:
+        series_latest = max(a["updated"] for a in series)
+        urls.append(f"  <url><loc>{e(base)}/series/</loc><lastmod>{e(series_latest)}</lastmod></url>")
+        urls += [f"  <url><loc>{e(base)}/series/{e(a['slug'])}/</loc><lastmod>{e(a['updated'])}</lastmod></url>" for a in series]
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n"
 
 
@@ -659,7 +1039,8 @@ def render_robots(base: str) -> str:
     return f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n"
 
 
-def build(cases: list[dict], out: Path, base: str) -> list[Path]:
+def build(cases: list[dict], out: Path, base: str, series: list[dict] | None = None) -> list[Path]:
+    series = series or []
     if out.name in {"dist", "build", "out", "coverage", "target"}:
         raise SystemExit(f"refusing to write generated HTML into '{out.name}/'")
     tmp = out.parent / (out.name + ".tmp-build")
@@ -667,10 +1048,17 @@ def build(cases: list[dict], out: Path, base: str) -> list[Path]:
         shutil.rmtree(tmp)
     (tmp / "cases").mkdir(parents=True)
     (tmp / "styles.css").write_text(CSS.strip() + "\n", encoding="utf-8")
-    (tmp / "index.html").write_text(render_index(cases, base), encoding="utf-8")
+    (tmp / "index.html").write_text(render_index(cases, base, series), encoding="utf-8")
     for c in cases:
         (tmp / "cases" / f"{c['slug']}.html").write_text(render_detail(c, cases, base), encoding="utf-8")
-    (tmp / "sitemap.xml").write_text(render_sitemap(cases, base), encoding="utf-8")
+    if series:
+        (tmp / "series").mkdir(parents=True)
+        (tmp / "series" / "index.html").write_text(render_series_index(series, base), encoding="utf-8")
+        for a in series:
+            dest = tmp / "series" / a["slug"]
+            dest.mkdir(parents=True)
+            (dest / "index.html").write_text(render_series_article(a, base), encoding="utf-8")
+    (tmp / "sitemap.xml").write_text(render_sitemap(cases, base, series), encoding="utf-8")
     (tmp / "rss.xml").write_text(render_rss(cases, base), encoding="utf-8")
     (tmp / "robots.txt").write_text(render_robots(base), encoding="utf-8")
     if out.exists():
@@ -682,13 +1070,30 @@ def build(cases: list[dict], out: Path, base: str) -> list[Path]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--content-dir", type=Path, default=ROOT / "content" / "cases")
+    ap.add_argument("--series-dir", type=Path, default=None)
     ap.add_argument("--out-dir", type=Path, default=ROOT / "site")
     ap.add_argument("--base-url", default=DEFAULT_BASE_URL)
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--check-file", type=Path)
     a = ap.parse_args()
+    series_dir = a.series_dir or (a.content_dir.parent / "series")
 
     if a.check_file:
+        if a.check_file.suffix == ".md":
+            try:
+                text = a.check_file.read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError) as ex:
+                print(f"FAIL {a.check_file}: {ex}")
+                return 1
+            data, body, errs = parse_series_markdown(text, a.check_file.name)
+            errs += validate_series(data, body, a.check_file.name)
+            if isinstance(data, dict) and isinstance(data.get("slug"), str) and a.check_file.stem != data["slug"]:
+                errs.append(f"{a.check_file.name}: file name must match slug '{data['slug']}'")
+            if errs:
+                print("FAIL\n  " + "\n  ".join(errs))
+                return 1
+            print(f"PASS {a.check_file.name}")
+            return 0
         try:
             data = json.loads(a.check_file.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as ex:
@@ -704,6 +1109,8 @@ def main() -> int:
         return 0
 
     cases, errs = load_cases(a.content_dir)
+    series, series_errs = load_series(series_dir)
+    errs += series_errs
     if errs:
         print(f"VALIDATION FAILED ({len(errs)} error(s)); nothing was built.")
         for x in errs:
@@ -712,9 +1119,13 @@ def main() -> int:
     print(f"VALIDATION PASSED: {len(cases)} case(s)")
     for c in cases:
         print(f"  - {c['id']} {c['slug']} [{c['category']}, {c['verification_status']}]")
+    print(f"VALIDATION PASSED: {len(series)} series article(s)")
+    for art in series:
+        part = f", {art['part']}" if art.get("part") else ""
+        print(f"  - {art['slug']} [{art['series']}{part}]")
     if a.check_only:
         return 0
-    files = build(cases, a.out_dir, a.base_url.rstrip("/"))
+    files = build(cases, a.out_dir, a.base_url.rstrip("/"), series)
     print(f"BUILT {len(files)} file(s) in {a.out_dir}")
     for f in files:
         print("  - " + str(f.relative_to(a.out_dir)))
