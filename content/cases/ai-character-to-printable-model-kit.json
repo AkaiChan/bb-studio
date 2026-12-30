@@ -1,0 +1,40 @@
+{
+  "id": "case-021",
+  "slug": "ai-character-to-printable-model-kit",
+  "title": "Concept: Turning an AI-Generated Fantasy Character into a Gunpla-Style Model Kit",
+  "category": "workflow",
+  "one_liner": "A concept I have not built or printed: split one AI-generated fantasy character into separate parts and lay them out on a printable sprue card, so I can cut them off and assemble the figure by hand.",
+  "problem": "An AI 3D tool usually gives me one finished object. Printing a whole figurine in one piece often needs a lot of support material, because parts such as arms and weapons stick out at different angles. I would like to split the character into parts, orient each part at the angle that suits it best for printing, and arrange them on a sprue card like a Gunpla kit. After printing, I would cut the parts off and put them together myself. The assembly, sanding and painting would be part of the fun.",
+  "how_it_works": [
+    "Starting point: this is a proposed plan only. For this idea, I have not modeled a character, connected these tools into a pipeline, or printed anything.",
+    "Approach 1, part splitting: divide the character into pieces such as head, body, limbs and weapon, print the pieces separately, and join them with pegs or glue.",
+    "Approach 2, sprue kit: hold the parts inside a frame with small connectors called gates, as Gunpla kits do. This is the main approach I want to try.",
+    "Approach 3, flat kit card: make the parts as flat as possible, print them together as a card, and slot them together to make the figure. 3d-card supports this as a separate flat-card mode that uses plates of one uniform thickness.",
+    "Proposed step 1, modeling: ask an AI agent to build the character with Bob (https://github.com/Bndrwe/bob). Its README describes it as \"A 3D modeling, lighting and rendering engine for AI agents.\" It is MIT-licensed and exports STL, and it reports checks such as whether a part is a closed solid and whether it has holes, along with its volume and size.",
+    "Proposed step 2, splitting: cut the model manually in Blender into body parts, weapon and base, then add matching pegs and holes. Manual splitting in Blender is the route for this plan.",
+    "Paid splitting alternatives: Cleave (https://superhivemarket.com/products/cleave) is a Blender add-on sold as a one-time purchase; it splits models along natural joints and adds connectors ranging from pegs to ball joints. Meshy Auto Split (https://docs.meshy.ai/en/webapp/guides/3d-model/auto-split) splits a model into watertight parts and can optionally add connectors, but it needs a paid plan. It also cannot split uploaded models, so it could not take the Bob model directly; it would require starting over with a model generated in Meshy.",
+    "Proposed step 3, making the card: load the separate parts into 3d-card v0.24.1 (https://pypi.org/project/3d-card/). This MIT-licensed Python tool places parts on a flat frame, attaches each one with small gates, and adds a number on the frame beside it. It turns each part so that it rests on a face with a large enough first layer. Before returning the card, it simulates cutting the gates and checks that every part is still whole and separate.",
+    "Closest existing example: Meshy's tank kit card tutorial (https://www.meshy.ai/tutorials/3d-printed-tank-kit-card) starts from a picture, generates a tank with Meshy, and uses Claude Code to split it in Blender into 6 parts on one card. The assembled tank is 60 mm long, and the tutorial specifies 0.2 mm of clearance on each side of every peg. That clearance belongs to their example; I would test my own printer before choosing a value. Their workflow did not use Bob or 3d-card.",
+    "Possible modular extension: use the same connector specification across different characters, so a goblin and a skeleton could share weapons and accessories. As an illustrative example only, 5 heads, 4 bodies, 6 weapons and 4 accessories would be 19 parts. Choosing one part from each group would give 5 x 4 x 6 x 4 = 480 combinations, assuming every part is compatible with every other part.",
+    "Proposed first experiment, not run: make one goblin warrior about 60 mm tall and split it into 8 parts: head, body, left arm, right arm, two legs, weapon and base. Use one peg specification throughout and put all 8 parts on one card. The 60 mm height and the part list are my starting guesses, not a validated specification.",
+    "Proposed measurements: compare the support material estimated by the slicer for the card and for the whole figure, then record how easy the parts are to cut off and assemble, how visible the seams are, and what it is like to paint the parts before or after assembly. Afterwards, I would make a skeleton and test whether the same weapons fit both characters."
+  ],
+  "tools_stack": [
+    "Bob (proposed for modeling)",
+    "Blender (proposed for manual splitting)",
+    "3d-card v0.24.1 (proposed for the sprue card)",
+    "Cleave (paid alternative)",
+    "Meshy Auto Split (paid alternative, for models generated in Meshy)"
+  ],
+  "reproducibility": "There is no finished project to reproduce. To try this plan, start with Bob and an AI agent, split the exported model in Blender, and give the separate parts to 3d-card as a small Python script; its documented example loads STL files with trimesh. Use a slicer to check supports before printing a test card. Check peg fit on your own printer: 3d-card advises printing test pieces and adjusting its clearances, which were measured on one printer.",
+  "limitation": "This is a concept, and nothing here has been built or printed yet. The individual tools exist, but I have not connected them. The hard part of automating this would be choosing where to cut, which angle each part should print at, how much clearance the pegs need, and the order of assembly. Splitting does not guarantee a print without supports, especially on resin printers. Shared connectors between characters have not been designed or tested.",
+  "verification_status": "prototype",
+  "source_url": null,
+  "tags": [
+    "concept",
+    "3d-printing",
+    "model-kit",
+    "ai-agents"
+  ],
+  "updated_at": "2026-12-30"
+}
