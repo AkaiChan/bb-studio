@@ -1,0 +1,34 @@
+{
+  "id": "case-022",
+  "slug": "google-gnm-parametric-3d-human-model",
+  "title": "Google GNM: Generating 3D Human Head and Body Meshes from a Few Lines of Python",
+  "category": "tool",
+  "one_liner": "An Apache 2.0 parametric 3D human model from Google: load GNM Head or the GNM Body preview, set identity, expression, and pose numbers, and export a mesh as OBJ, with weights downloaded automatically on first use.",
+  "problem": "If you need a believable human head or body mesh for a game, an XR scene, or a fitting experiment, the usual options are sculpting one by hand or buying an asset you cannot easily vary. Changing the face, the expression, or the pose of a fixed mesh is slow, and producing many different people consistently is harder still.",
+  "how_it_works": [
+    "Create a Python 3.12+ environment, clone https://github.com/google/gnm, and run pip install -e . for the core NumPy and TensorFlow install; extras add JAX, PyTorch, or Mitsuba rendering.",
+    "Load a model with gnm_numpy.GNM.from_remote(version=GNMMajorVersion.V4, variant=GNMVariant.HEAD or BODY); the weights download on first use from public CDNs (Hugging Face Hub or Kaggle Models) and are cached in ~/.cache/gnm/models/.",
+    "GNM Head is one 17,821-vertex mesh covering skin, eyeballs, teeth and gums, and tongue, driven by 253 identity components, 383 expression components, and a 4-joint rig (neck, head, two eyes).",
+    "Use the semantic samplers instead of tuning raw numbers: ExpressionSampler produces labelled expressions such as happy or surprise, and IdentitySampler produces identities from attributes such as gender and ethnicity; export the result with trimesh to an OBJ file.",
+    "The GNM Body preview extends this to one 37,105-vertex mesh of body, head, and hands with 352 identity dimensions, the same 383 facial expressions, and 64 control joints; all-zero parameters give a 1.708 m A-pose template.",
+    "For faces in photos or video, the separate GNM Head Prediction suite predicts 729 dense 2D landmarks and fits GNM Head parameters to RGB images and monocular video."
+  ],
+  "tools_stack": [
+    "Python 3.12+",
+    "NumPy, JAX, PyTorch, or TensorFlow backends",
+    "trimesh for OBJ export",
+    "Mitsuba and LLVM for optional rendering",
+    "Hugging Face Hub / Kaggle Models for weight downloads"
+  ],
+  "reproducibility": "Open-source Apache 2.0 repository at https://github.com/google/GNM with a project page at https://google.github.io/GNM/ and a GNM Head technical report at https://arxiv.org/abs/2607.23687. We cloned commit aa3c115 on Linux, installed the core package with Python 3.12, and ran the README examples: GNM Head V4 loaded with 17,821 vertices, 253 identity and 383 expression dimensions, a sampled happy expression exported to OBJ, and the GNM Body V4 all-zero template loaded with 37,105 vertices, 64 joints, and a height of 1.708 m, matching the README. We did not install or run GNM Head Prediction, the Mitsuba renderer, or the notebooks.",
+  "limitation": "GNM Body is labelled a preview: it ships without trained pose correctives, so its README warns that extreme bends can show volume loss or self-intersections. The models are bare geometry only, with no hair, clothing, accessories, or photographic skin color, and the body README says the training data comes mostly from adult cohorts in North America and Europe, so it does not reflect full global diversity. The exported meshes are not ready for 3D printing: in our run, trimesh reported both the head and body template meshes as not watertight, so they need repair before slicing. The first run needs network access to download weights, photo and video fitting is a separate, heavier install that our test did not cover, and generating faces of real people from photos raises consent questions you have to handle yourself.",
+  "verification_status": "verified",
+  "source_url": "https://github.com/google/GNM",
+  "tags": [
+    "3d-modeling",
+    "open-source",
+    "parametric-model",
+    "python"
+  ],
+  "updated_at": "2026-12-30"
+}
