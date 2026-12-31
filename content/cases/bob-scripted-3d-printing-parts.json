@@ -1,0 +1,34 @@
+{
+  "id": "case-024",
+  "slug": "bob-scripted-3d-printing-parts",
+  "title": "Bob: Scripting a Functional 3D-Printing Part and Checking Its Holes Before Slicing",
+  "category": "tool",
+  "one_liner": "An MIT-licensed 3D modeling engine that lets an AI agent, or a person, build dimensioned parts from a short script, read back geometry checks, and export STL or 3MF files for a slicer.",
+  "problem": "Small functional parts such as mounting plates often need to go from a few measurements to a printable file, and then change size after a first test. Editing a finished mesh to widen the plate or resize its holes is awkward, and a model that looks right in a preview can still have the wrong scale or blind holes where through-holes were intended.",
+  "how_it_works": [
+    "On 64-bit Linux, use the static binary included in the repository's dist/ folder and check it against dist/SHA256SUMS; the project also provides installers and an MCP server. Run bob spec to see the modeling language (https://github.com/Bndrwe/bob/blob/7f6ec91789a6b6bdeeca2f5eba9dc5691e41cf2f/README.md).",
+    "Write a .pipe script starting with units(\"mm\"), since Bob defaults to metres. Define named dimensions, create a plate with box(width, depth, thickness, z0=0), and subtract cylinders with cut(). Shapes are centred on the origin by default, so a cutter must extend completely through the plate to make a through-hole.",
+    "Run bob eval --full part.pipe to read whether each part is watertight, how many components it has, its genus (through-holes), volume, and bounding box. Errors name the line and column; an unknown option is rejected.",
+    "Change top-level dimensions from the command line with bob eval --set width=40 --set hole_diameter=5 part.pipe to produce a variant without editing the script.",
+    "Export with bob eval --out part.stl --out part.3mf part.pipe and inspect the saved file with bob inspect part.stl. By default --out writes only the last part; add --scene to write every part. 3MF stores the size in millimetres, while STL stores no unit.",
+    "Optionally run bob eval --preview --fast --render part.png part.pipe for a quick picture, then open the exported model in a slicer, confirm its dimensions, and choose printer settings for the actual printer and material (https://github.com/Bndrwe/bob/blob/7f6ec91789a6b6bdeeca2f5eba9dc5691e41cf2f/docs/3d-printing.md)."
+  ],
+  "tools_stack": [
+    "Bob 1.4 command-line binary",
+    "Bob .pipe modeling scripts",
+    "MCP server (optional, Python 3.8+)",
+    "trimesh for independent STL checks",
+    "A slicer of your choice"
+  ],
+  "reproducibility": "Open-source MIT repository at https://github.com/Bndrwe/bob. We cloned commit 7f6ec91 on Linux, verified the bundled binary against dist/SHA256SUMS, and ran Bob 1.4 directly without an API key. The coupon in the pinned 3D-printing guide describes a 30 × 20 × 4 mm plate with two 4 mm holes, 18 mm apart. After correcting the cutter positions, bob eval --full reported one watertight component with genus 2 and a volume of 2300.11 mm³. We exported STL, 3MF, and GLB and made a fast preview image. With --set width=40 --set hole_diameter=5, the plate became 40 × 20 × 4 mm and kept two through-holes. trimesh independently reported the corrected exports as watertight single components and confirmed with vertical rays that both holes were open. We did not run the MCP server, a slicer, or a physical print.",
+  "limitation": "A watertight report does not mean the geometry matches the intended part. At this commit, the example in Bob's own 3D-printing guide places the plate from z=0 to z=4 but centres each 4 mm-tall cutting cylinder at z=0, so the cylinders only cut the bottom half. Bob still reported success, one watertight component, and no warnings; its volume was 2350.06 mm³ and its genus was 0. Moving the cutters to z=2 and making them 6 mm tall produced the intended through-holes. Separately, removing units(\"mm\") gave no warning and produced an identical STL, while the 3MF export changed from 30 × 20 × 4 mm to 30000 × 20000 × 4000 mm because Bob then treated the numbers as metres. Bob does not choose printer settings or guarantee a successful print; the guide leaves slicer checks to the user. Windows and macOS builds are documented as experimental, and Bob cannot import .blend or STEP files, although it writes STEP (https://github.com/Bndrwe/bob/blob/7f6ec91789a6b6bdeeca2f5eba9dc5691e41cf2f/docs/FAQ.md).",
+  "verification_status": "verified",
+  "source_url": "https://github.com/Bndrwe/bob",
+  "tags": [
+    "3d-printing",
+    "3d-modeling",
+    "ai-agents",
+    "open-source"
+  ],
+  "updated_at": "2026-12-31"
+}
