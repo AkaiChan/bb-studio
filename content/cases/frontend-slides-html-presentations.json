@@ -1,0 +1,36 @@
+{
+  "id": "case-025",
+  "slug": "frontend-slides-html-presentations",
+  "title": "Frontend Slides: Choosing a Visual Style to Turn Notes or PowerPoint Files into HTML Presentations",
+  "category": "tool",
+  "one_liner": "An MIT-licensed coding-agent skill that shows three visual style previews, then builds an animated HTML presentation from new content or an existing PowerPoint file.",
+  "problem": "People who do not write CSS still need to make presentations, and it can be hard to describe a preferred visual style in words. Moving an existing PowerPoint deck to the web also means extracting its text, images, and speaker notes before redesigning the slides.",
+  "how_it_works": [
+    "Install the skill as a Claude Code plugin with /plugin marketplace add https://github.com/zarazhangrui/frontend-slides, and then, in a separate message, /plugin install frontend-slides@frontend-slides. Alternatively, copy the skill into ~/.claude/skills/frontend-slides or point another local coding agent with filesystem and shell access to the repository (https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/README.md).",
+    "For a new presentation, tell the agent the purpose, approximate length, available content, and whether the deck is speaker-led or meant for reading. The skill's defaults are one to three bullets per slide for low-density talks and four to eight bullets or four to six cards for reading-first decks.",
+    "To convert an existing .pptx file, install python-pptx and have the agent run python scripts/extract-pptx.py <input.pptx> <output_dir>. The script writes extracted-slides.json and saves standalone pictures in an assets/ folder. Compare the extracted content with the original file, especially tables, charts, and grouped objects (https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/scripts/extract-pptx.py).",
+    "Compare three generated title-slide previews and choose one style, or ask to mix elements. By default the previews draw on 12 presets in STYLE_PRESETS.md and 34 optional bold templates, with room for a custom design (https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/bold-template-pack/README.md).",
+    "After the style is chosen, the agent generates the full deck with inline CSS and JavaScript on a fixed 1920 × 1080 stage that scales to the browser window. Images are stored in a separate assets/ folder, so keep that folder with the HTML file. Converted speaker notes are stored as HTML comments (https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/SKILL.md).",
+    "Check the rendered slides for overflow and overlap. The default deck supports inline editing: press E, edit text, and use Ctrl+S to save. Optionally run bash scripts/export-pdf.sh on the HTML file, leaving out the output argument to save the PDF next to the HTML, or giving an absolute output path.",
+    "To publish a live URL instead, use scripts/deploy.sh, which requires Node.js and a Vercel account. The project's documentation notes that deploying a single HTML file can miss assets referenced through CSS background images and recommends deploying the whole folder when there are many assets."
+  ],
+  "tools_stack": [
+    "Frontend Slides coding-agent skill",
+    "Claude Code or another local coding agent",
+    "Python with python-pptx (for PowerPoint conversion)",
+    "HTML, CSS, and JavaScript",
+    "Node.js and Playwright (for PDF export)",
+    "Vercel (optional publishing)"
+  ],
+  "reproducibility": "Open-source MIT repository at https://github.com/zarazhangrui/frontend-slides (https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/LICENSE). We cloned commit 9906a34 on Linux and created a synthetic three-slide community-garden .pptx with Python and python-pptx 1.0.2. The bundled scripts/extract-pptx.py ran without an API key and extracted the first slide's title, body text, picture, and speaker notes; the extracted picture was byte-identical to the original. We assembled a test HTML file from the extracted JSON using html-template.md and viewport-base.css, omitting the optional web font link. In Chrome, the first slide's image loaded and the arrow keys moved forward and back at both 1280 × 720 and 390 × 844. The unmodified scripts/export-pdf.sh installed Playwright and produced a three-page default PDF with 1920 × 1080 images (103,218 bytes) and a --compact PDF with 1280 × 720 images (62,857 bytes). We did not run the interactive style-selection workflow in Claude Code or another coding agent, and we did not deploy to Vercel.",
+  "limitation": "Conversion does not extract every kind of PowerPoint content. At this commit, scripts/extract-pptx.py only loops over top-level shapes and records text frames, pictures, and speaker notes. In our test, slide 2 also contained a table, a chart, and a grouped text box and picture; the script exited successfully without a warning but omitted all of them. Slide 3, whose only body content was a table, kept its title and had no extracted content. Copy any missing material manually before confirming the conversion, even though the README describes the conversion as preserving all images and content. Every slide stays 16:9 and does not reflow for phones: our 40-pixel body text appeared as about 8 pixels high in a 390 × 844 portrait viewport (https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/viewport-base.css). PDF exports are static image pages; pdftotext found no text in either of our PDFs. Supplying the relative output path ./trial/deck/default.pdf, the same form as the documented example ./output.pdf, printed that the PDF was saved but then exited with status 1 and left no PDF at that path, because the script changes its working directory; omitting the output argument or using an absolute path worked (https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/scripts/export-pdf.sh).",
+  "verification_status": "verified",
+  "source_url": "https://github.com/zarazhangrui/frontend-slides",
+  "tags": [
+    "presentations",
+    "ai-agents",
+    "html",
+    "open-source"
+  ],
+  "updated_at": "2027-01-01"
+}
